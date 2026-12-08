@@ -1,0 +1,36 @@
+## Project Overview
+
+**To-Do List Web API** is a foundational personal backend project built with **ASP.NET Core 8** and **SQL Server**. It focuses on clean REST API fundamentals: CRUD endpoints, date-based filtering, partial updates, custom validation, and structured logging.
+
+---
+
+## Problem Statement
+
+When learning backend API design, it is important to go beyond basic scaffolding by enforcing domain validation rules, supporting partial updates cleanly, and documenting endpoints for API consumers.
+
+---
+
+## Solution
+
+A concise **ASP.NET Core 8** Web API exposing `/api/todo` endpoints backed by Entity Framework Core and SQL Server, with Swagger UI for interactive testing and Serilog for structured console/file logging.
+
+---
+
+## My Role & Contributions
+
+**Solo Backend Developer.** Built the data model, repository layer, custom validation attributes, controller endpoints, and API documentation.
+
+---
+
+## Architecture & Engineering Highlights
+
+- **Repository Pattern (`TodoRepository`):** Separates EF Core persistence queries from controller actions.
+- **JSON Patch (`PATCH /api/todo/{id}`):** Supports partial updates (such as toggling `isCompleted` and setting `completedAt`) using `Microsoft.AspNetCore.JsonPatch` and `Newtonsoft.Json`.
+- **Custom Validation Attributes:** Implemented `CompletedCreationDatesValidationAttribute` and `CompletedStateValidationAttribute` to keep completion state and completion timestamps consistent.
+- **Date Filtering & Logging:** Added `GET /api/todo/date/{date}` filtering and integrated Serilog structured logging alongside Swagger/OpenAPI.
+
+---
+
+## Links
+
+- **GitHub Repository:** [github.com/HoBaaMa/To-Do-List-Web-API](https://github.com/HoBaaMa/To-Do-List-Web-API)

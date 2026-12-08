@@ -1,27 +1,66 @@
-import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ServicesSection from "@/components/ServicesSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import CertificatesSection from "@/components/CertificatesSection";
-import ContactSection from "@/components/ContactSection";
-import BackgroundLines from "@/components/BackgroundLines";
+import { lazy, Suspense, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useTextReveals } from "@/hooks/useTextReveals";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AmbientBackground } from "@/components/layout/AmbientBackground";
+import { ScrollTelemetry } from "@/components/layout/ScrollTelemetry";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { MarqueeStrip } from "@/components/sections/MarqueeStrip";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { AboutServicesSkillsSection } from "@/components/sections/AboutServicesSkillsSection";
+import { CredentialsSection } from "@/components/sections/CredentialsSection";
+import { ClientFeedbackSection } from "@/components/sections/ClientFeedbackSection";
+
+const PortfolioCompanion = lazy(() =>
+  import("@/components/layout/PortfolioCompanion").then((m) => ({
+    default: m.PortfolioCompanion,
+  })),
+);
 
 const Index = () => {
+  const { hash } = useLocation();
+  useTextReveals();
+
+  useEffect(() => {
+    document.title = "Ehab Sadiq — .NET Backend & Full-Stack Developer";
+  }, []);
+
+  useEffect(() => {
+    if (!hash) return;
+    const targetId = hash.replace("#", "");
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }, [hash]);
+
   return (
-    <div className="relative min-h-screen bg-background">
-      <BackgroundLines />
-      <Header />
-      <main className="relative z-10">
+    <div className="relative min-h-screen bg-bg text-fg">
+      <AmbientBackground />
+      <div aria-hidden="true" className="grain-overlay" />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <SiteHeader />
+      <ScrollTelemetry />
+
+      <main id="main-content" className="relative z-10">
         <HeroSection />
-        <AboutSection />
-        <ServicesSection />
+        <MarqueeStrip variant="primary" />
         <ProjectsSection />
-        <TestimonialsSection />
-        <CertificatesSection />
-        <ContactSection />
+        <AboutServicesSkillsSection />
+        <CredentialsSection />
+        <ClientFeedbackSection />
+        <MarqueeStrip variant="alt" />
       </main>
+
+      <SiteFooter />
+
+      <Suspense fallback={null}>
+        <PortfolioCompanion />
+      </Suspense>
     </div>
   );
 };

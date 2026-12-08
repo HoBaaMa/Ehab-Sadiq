@@ -1,0 +1,56 @@
+## Project Overview
+
+**Blog API** is a personal backend RESTful Web API built with **ASP.NET Core 8** and **SQL Server**. It provides the server-side foundation for a blogging platform with user authentication, role-based authorization, nested comments, likes, and production-minded middleware.
+
+---
+
+## Problem Statement
+
+Content platforms require more than basic CRUD: they need secure role separation between authors/admins and readers, hierarchical comment threads, partial updates, consistent error payloads, and protection against abuse.
+
+---
+
+## Solution
+
+A standalone **.NET 8** Web API implementing user accounts via ASP.NET Core Identity + JWT Bearer tokens, full post/category/tag management, nested comment replies with JSON Patch support, and operational middleware including rate limiting, response compression, health checks, and structured logging.
+
+---
+
+## My Role & Contributions
+
+**Solo Backend Developer.** Designed and implemented the entire API, database models, authentication flow, middleware pipeline, and Swagger/OpenAPI documentation.
+
+---
+
+## Architecture Overview
+
+The codebase follows a **layered structure** separating concerns cleanly across:
+
+- **Controllers:** HTTP routing, request validation, and status codes.
+- **Services:** Business logic orchestration and AutoMapper DTO transformations.
+- **Repositories:** Data access abstraction over Entity Framework Core and SQL Server.
+- **Data & Models:** EF Core `DbContext`, entities (`BlogPost`, `Comment`, `BlogCategory`, `Tag`, `Like`), and DTOs.
+- **Middlewares & Configurations:** Custom exception handling returning **RFC 7807 `ProblemDetails`** with `X-Correlation-ID` headers.
+
+---
+
+## Key Engineering Decisions
+
+- **Role-Based JWT + Identity:** Combined ASP.NET Core Identity with JWT Bearer tokens to enforce `Admin` and `User` permissions cleanly across post management vs. reader interactions.
+- **JSON Patch for Comments:** Enabled partial updates on comment resources without requiring full entity replacement.
+- **Operational Readiness:** Added rate limiting, CORS policies, Brotli/Gzip response compression, response caching, `/health`, `/health/ready`, `/health/live` checks, and Serilog structured logging.
+- **Standardized Error Contracts:** Implemented global exception handling returning RFC 7807 `ProblemDetails` alongside correlation IDs for easier debugging.
+
+---
+
+## Challenges & Solutions
+
+- **Nested Comment Hierarchies:** Modeled self-referencing `ParentCommentId` relationships in EF Core so comments support nested replies while keeping post queries clean.
+- **Consistent Diagnostics:** Integrated `X-Correlation-ID` tracking with Serilog and `ProblemDetails` so failed requests can be traced end-to-end.
+
+---
+
+## Links
+
+- **GitHub Repository:** [github.com/HoBaaMa/Blog-API](https://github.com/HoBaaMa/Blog-API)
+- **Hosted API URL:** [blog-restapi.runasp.net](https://blog-restapi.runasp.net) *(Backend API host; Swagger UI is not exposed on the public production route)*
