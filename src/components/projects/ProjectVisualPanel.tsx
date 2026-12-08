@@ -1,0 +1,275 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { ProjectSummary } from "@/types/portfolio";
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface ProjectVisualPanelProps {
+  project: ProjectSummary;
+}
+
+export const ProjectVisualPanel = ({ project }: ProjectVisualPanelProps) => {
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // GSAP SVG stroke trace animation
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el || project.visualType === "eurofabrics-preview") return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        const paths = el.querySelectorAll<SVGGeometryElement>("[data-svg-trace]");
+        paths.forEach((p) => {
+          const length = typeof p.getTotalLength === "function" ? p.getTotalLength() : 220;
+          gsap.set(p, { strokeDasharray: length, strokeDashoffset: length });
+        });
+
+        gsap.to(paths, {
+          strokeDashoffset: 0,
+          duration: 1.2,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            once: true,
+          },
+        });
+      }, el);
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [project.visualType]);
+
+  // 3D perspective tilt + pointer torchlight (--sx/--sy) on desktop fine pointer
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduced || !fine) return;
+
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transition = "transform 0.14s ease-out";
+      el.style.transform = `perspective(1100px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) scale(1.01)`;
+      el.style.setProperty("--sx", `${((px + 0.5) * 100).toFixed(1)}%`);
+      el.style.setProperty("--sy", `${((py + 0.5) * 100).toFixed(1)}%`);
+    };
+
+    const onLeave = () => {
+      el.style.transition = "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
+      el.style.transform = "";
+    };
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={panelRef}
+      data-project-media
+      className="panel-grid group/panel relative aspect-[7/5] w-full overflow-hidden border-b border-border"
+    >
+      {/* Pointer-following torchlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover/panel:opacity-100"
+        style={{
+          background:
+            "radial-gradient(320px circle at var(--sx, 50%) var(--sy, 42%), rgba(112, 72, 255, 0.18), transparent 62%)",
+        }}
+      />
+
+      {/* Midpoint registration ticks */}
+      <span aria-hidden="true" className="absolute left-2 top-1/2 h-3 w-px -translate-y-1/2 bg-[#5E5578]" />
+      <span aria-hidden="true" className="absolute right-2 top-1/2 h-3 w-px -translate-y-1/2 bg-[#5E5578]" />
+
+      {project.visualType === "observex-architecture" && (
+        <svg
+          viewBox="0 0 420 300"
+          className="h-full w-full p-4"
+          role="img"
+          aria-label="Observex 4-layer Clean Architecture and SignalR integration diagram"
+        >
+          <text x="20" y="28" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            CLEAN ARCHITECTURE · .NET 9
+          </text>
+          <text x="302" y="28" fill="#A78BFF" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            SIGNALR + REST v1
+          </text>
+
+          {/* 4 Architecture Layers */}
+          <rect x="28" y="54" width="210" height="38" rx="8" fill="#181228" stroke="#7048FF" strokeWidth="1.3" data-svg-trace />
+          <text x="44" y="77" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            01. Observex.API (v1 + Hub)
+          </text>
+
+          <rect x="28" y="106" width="210" height="38" rx="8" fill="#181228" stroke="#2C2346" strokeWidth="1.2" data-svg-trace />
+          <text x="44" y="129" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            02. Observex.Application
+          </text>
+
+          <rect x="28" y="158" width="210" height="38" rx="8" fill="#181228" stroke="#2C2346" strokeWidth="1.2" data-svg-trace />
+          <text x="44" y="181" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            03. Observex.Core (Domain)
+          </text>
+
+          <rect x="28" y="210" width="210" height="38" rx="8" fill="#181228" stroke="#2C2346" strokeWidth="1.2" data-svg-trace />
+          <text x="44" y="233" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            04. Infrastructure (SQL)
+          </text>
+
+          {/* Integration connectors */}
+          <path d="M238 73H286" stroke="#7048FF" strokeWidth="1.5" data-svg-trace />
+          <path d="M262 73V229H286" stroke="#7048FF" strokeWidth="1.2" fill="none" data-svg-trace />
+          <path d="M262 151H286" stroke="#7048FF" strokeWidth="1.2" data-svg-trace />
+
+          {/* Connected clients */}
+          <rect x="286" y="54" width="106" height="38" rx="8" fill="#211A36" stroke="#7048FF" strokeWidth="1" />
+          <circle cx="297" cy="73" r="3" fill="#FFD84D" />
+          <text x="307" y="77" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="10.5">
+            React Admin
+          </text>
+
+          <rect x="286" y="132" width="106" height="38" rx="8" fill="#211A36" stroke="#2C2346" strokeWidth="1" />
+          <text x="302" y="155" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="10.5">
+            Flutter App
+          </text>
+
+          <rect x="286" y="210" width="106" height="38" rx="8" fill="#211A36" stroke="#2C2346" strokeWidth="1" />
+          <text x="298" y="233" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10.5">
+            CV / AI Module
+          </text>
+
+          <text x="20" y="278" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            NUB GRADUATION PROJECT · REAL-TIME NOTIFICATIONS
+          </text>
+        </svg>
+      )}
+
+      {project.visualType === "blog-api-flow" && (
+        <svg
+          viewBox="0 0 420 300"
+          className="h-full w-full p-4"
+          role="img"
+          aria-label="Blog API layered request flow with JWT auth, rate limiting, and RFC 7807 diagnostics"
+        >
+          <text x="20" y="28" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            ASP.NET CORE 8 · LAYERED API
+          </text>
+          <text x="284" y="28" fill="#A78BFF" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            JWT + EF CORE + SQL
+          </text>
+
+          <rect x="24" y="82" width="110" height="46" rx="8" fill="#181228" stroke="#7048FF" strokeWidth="1.3" data-svg-trace />
+          <text x="38" y="102" fill="#A78BFF" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            AUTH / RATE
+          </text>
+          <text x="38" y="117" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            JWT + Limiter
+          </text>
+
+          <path d="M134 105H156" stroke="#7048FF" strokeWidth="1.5" data-svg-trace />
+
+          <rect x="156" y="82" width="110" height="46" rx="8" fill="#181228" stroke="#2C2346" strokeWidth="1.2" data-svg-trace />
+          <text x="170" y="102" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            CONTROLLERS
+          </text>
+          <text x="170" y="117" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            Posts / Replies
+          </text>
+
+          <path d="M266 105H288" stroke="#7048FF" strokeWidth="1.5" data-svg-trace />
+
+          <rect x="288" y="82" width="108" height="46" rx="8" fill="#181228" stroke="#2C2346" strokeWidth="1.2" data-svg-trace />
+          <text x="302" y="102" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            SERVICES
+          </text>
+          <text x="302" y="117" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            AutoMapper
+          </text>
+
+          <path d="M342 128V166H211V182" stroke="#7048FF" strokeWidth="1.3" fill="none" data-svg-trace />
+
+          <rect x="96" y="182" width="228" height="46" rx="8" fill="#211A36" stroke="#7048FF" strokeWidth="1.2" data-svg-trace />
+          <text x="118" y="203" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            Repositories → EF Core → SQL Server
+          </text>
+          <text x="132" y="218" fill="#FFD84D" fontFamily="JetBrains Mono, monospace" fontSize="9.5">
+            /health · RFC 7807 ProblemDetails · Serilog
+          </text>
+
+          <text x="20" y="278" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            POSTS · CATEGORIES · TAGS · NESTED COMMENTS · LIKES
+          </text>
+        </svg>
+      )}
+
+      {project.visualType === "todo-api-crud" && (
+        <svg
+          viewBox="0 0 420 300"
+          className="h-full w-full p-4"
+          role="img"
+          aria-label="To-Do List Web API CRUD, JSON Patch, and custom validation diagram"
+        >
+          <text x="20" y="28" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10">
+            .NET 8 REST API · REPOSITORY PATTERN
+          </text>
+
+          <rect x="28" y="64" width="364" height="36" rx="8" fill="#181228" stroke="#7048FF" strokeWidth="1.3" data-svg-trace />
+          <text x="44" y="86" fill="#A78BFF" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            GET
+          </text>
+          <text x="90" y="86" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            /api/todo &amp; /api/todo/date/&#123;date&#125;
+          </text>
+
+          <rect x="28" y="114" width="364" height="36" rx="8" fill="#181228" stroke="#2C2346" strokeWidth="1.2" data-svg-trace />
+          <text x="44" y="136" fill="#FFD84D" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            POST / PUT
+          </text>
+          <text x="132" y="136" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            Custom State &amp; Date Validation
+          </text>
+
+          <rect x="28" y="164" width="364" height="36" rx="8" fill="#181228" stroke="#2C2346" strokeWidth="1.2" data-svg-trace />
+          <text x="44" y="186" fill="#A78BFF" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            PATCH
+          </text>
+          <text x="104" y="186" fill="#F1EEFA" fontFamily="JetBrains Mono, monospace" fontSize="11">
+            /api/todo/&#123;id&#125; (JSON Patch)
+          </text>
+
+          <rect x="28" y="214" width="364" height="34" rx="8" fill="#211A36" stroke="#2C2346" strokeWidth="1" />
+          <text x="44" y="235" fill="#A69DC4" fontFamily="JetBrains Mono, monospace" fontSize="10.5">
+            EF Core · SQL Server · Serilog · Swagger UI
+          </text>
+        </svg>
+      )}
+
+      {project.visualType === "eurofabrics-preview" && project.thumbnailSrc && (
+        <img
+          src={project.thumbnailSrc}
+          alt={project.thumbnailAlt ?? project.title}
+          width={1400}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-500 ease-editorial group-hover/panel:scale-[1.03]"
+        />
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+Ehab-Sadiq-shallow/
+.env
+.env.local
+.DS_Store
+*.log

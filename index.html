@@ -6,47 +6,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <title>Ehab Sadiq - Software Developer</title>
-  <meta name="title" content="Ehab Sadiq | Web Developer & Software Engineer" />
+  <title>Ehab Sadiq — .NET Backend & Full-Stack Developer</title>
+  <meta name="title" content="Ehab Sadiq — .NET Backend & Full-Stack Developer" />
   <meta name="description"
-    content="I'm Ehab Sadiq, a passionate web developer and computer science student specializing in WordPress, .NET, React, and SEO. Building modern, responsive web applications." />
+    content="Ehab Sadiq is a 2026 Computer Science graduate and .NET Backend & Full-Stack Developer in Egypt building ASP.NET Core REST APIs, Clean Architecture systems, and WordPress/WooCommerce solutions." />
   <meta name="author" content="Ehab Sadiq" />
-  <meta name="keywords"
-    content="Ehab Sadiq, web developer, software engineer, WordPress developer, .NET developer, React developer, SEO specialist, full stack developer, portfolio, freelance developer, web design, Egypt, إيهاب صادق, مطور ويب, مهندس برمجيات في مصر, مطور ووردبريس بمصر ,مطور ووكومرس بمصر , مطور دوت نت بمصر, متخصص سيو, مطور فول ستاك, بورتفوليو, مطور مستقل, تصميم مواقع, مصر" />
   <meta name="robots" content="index, follow" />
-  <meta name="language" content="English, Arabic" />
+  <meta name="theme-color" content="#0F0B1C" />
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ehab-sadiq.me/" />
-  <meta property="og:title" content="Ehab Sadiq | Web Developer & Software Engineer" />
+  <meta property="og:title" content="Ehab Sadiq — .NET Backend & Full-Stack Developer" />
   <meta property="og:description"
-    content="I'm Ehab Sadiq, a passionate web developer and computer science student specializing in WordPress, .NET, React, and SEO. Building modern, responsive web applications." />
+    content="2026 Computer Science graduate building ASP.NET Core REST APIs, Clean Architecture backends, and full-stack web applications." />
   <meta property="og:image" content="https://ehab-sadiq.me/og-image.png" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="ar_EG" />
-  <meta property="og:site_name" content="Ehab Sadiq - Software Developer" />
+  <meta property="og:site_name" content="Ehab Sadiq" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://ehab-sadiq.me/" />
-  <meta name="twitter:title" content="Ehab Sadiq | Web Developer & Software Engineer" />
+  <meta name="twitter:title" content="Ehab Sadiq — .NET Backend & Full-Stack Developer" />
   <meta name="twitter:description"
-    content="I'm Ehab Sadiq, a passionate web developer and computer science student specializing in WordPress, .NET, React, and SEO." />
+    content="2026 Computer Science graduate building ASP.NET Core REST APIs, Clean Architecture backends, and full-stack web applications." />
   <meta name="twitter:image" content="https://ehab-sadiq.me/og-image.png" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://ehab-sadiq.me/" />
 
+  <!-- Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ehab-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Favicons -->
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png">
-  <link rel="manifest" href="/assets/images/favicons/site.webmanifest">
-  <link rel="icon" type="image/x-icon" href="/assets/images/favicons/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicons/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png" />
+  <link rel="manifest" href="/assets/images/favicons/site.webmanifest" />
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicons/favicon.ico" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ehab Sadiq",
+      "jobTitle": ".NET Backend & Full-Stack Developer",
+      "url": "https://ehab-sadiq.me/",
+      "email": "mailto:ehab.sadiq89@gmail.com",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Nahda University"
+      },
+      "sameAs": [
+        "https://github.com/HoBaaMa",
+        "https://www.linkedin.com/in/ehab-sadiq/",
+        "https://www.upwork.com/freelancers/~0148bcaa659006cbeb"
+      ]
+    }
+  </script>
 </head>
 
 <body>
+  <!-- Pre-entrance split-curtain intro -->
+  <div id="ld" class="ld" aria-hidden="true">
+    <div class="ld__bg ld__bg--l"></div>
+    <div class="ld__bg ld__bg--r"></div>
+    <div class="ld__scan"></div>
+    <div class="ld__ct">
+      <div class="ld__nm">
+        <span class="ld__f">Ehab</span>
+        <span class="ld__s">Sadiq</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var d = document.getElementById('ld');
+      if (!d) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('ehab-intro')) {
+        d.remove();
+        return;
+      }
+      sessionStorage.setItem('ehab-intro', '1');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () {
+        d.classList.add('go');
+      });
+      setTimeout(function () {
+        document.body.style.overflow = '';
+      }, 2250);
+      setTimeout(function () {
+        d.remove();
+      }, 3200);
+    })();
+  </script>
+
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

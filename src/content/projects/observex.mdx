@@ -1,0 +1,65 @@
+## Project Overview
+
+**Observex** is a multi-platform workplace safety monitoring system developed as a university graduation team project at **Nahda University (NUB)**, where it received a **Best Graduation Projects** award.
+
+The system brings together workplace safety monitoring, PPE/safety violation detection, real-time notifications, and management workflows for workers and safety administrators across a .NET backend, a React web dashboard, a Flutter mobile application, and Python-based AI/computer-vision components.
+
+---
+
+## Problem Statement
+
+Industrial and workplace environments require timely visibility into safety compliance and PPE violations. Relying solely on manual supervision delays incident awareness and makes tracking worker/admin notifications across teams difficult.
+
+---
+
+## Solution
+
+Observex connects automated computer-vision violation detection with a centralized **.NET 9** backend API, persistent **SQL Server** storage, real-time **SignalR** alert delivery, a **React** administrative web dashboard, and a **Flutter** mobile interface for administrators and workers.
+
+---
+
+## My Role & Contributions
+
+I served as the **primary backend and integration contributor** within a 4-person graduation team.
+
+- **Backend Development:** Built the ASP.NET Core (.NET 9) backend services and API endpoints.
+- **Database Design:** Designed the relational database and SQL Server schema using Entity Framework Core.
+- **Real-Time Notifications:** Implemented live notification broadcasting using **SignalR** (`NotificationHub`).
+- **Cross-Platform Integration:** Integrated the backend APIs with the AI/CV module, the Flutter mobile application, and the React web dashboard.
+- **System Design Diagrams:** Authored the project's **ERD**, **database schema**, **use case diagram**, and **class diagram**.
+
+> **Team Ownership Boundary:** The computer-vision / AI detection model was developed by another team member. My responsibilities were focused on backend architecture, database design, APIs, SignalR notifications, system diagrams, and full-stack/mobile integration.
+
+---
+
+## Architecture Overview
+
+The backend solution (`Observex.sln`) is structured using **Clean Architecture** across four distinct layers:
+
+1. **Observex.Core** — Domain entities, core models, and abstractions.
+2. **Observex.Application** — Use cases, application services, DTOs, and business rules.
+3. **Observex.Infrastructure** — Entity Framework Core persistence, SQL Server data access, and external integrations.
+4. **Observex.API** — Versioned REST controllers (`v1`), JWT authentication, SignalR `NotificationHub`, and Swagger/OpenAPI documentation.
+
+---
+
+## Key Engineering Decisions
+
+- **4-Layer Clean Architecture:** Separating Core, Application, Infrastructure, and API kept domain rules independent of database and transport details while allowing multiple team members to work in parallel.
+- **API Versioning (`Asp.Versioning.Mvc`):** Explicit `v1` controller routing established clean contract boundaries between the backend, React dashboard, and Flutter client.
+- **SignalR for Real-Time Alerts:** Using `NotificationHub` enabled immediate push updates when violations or status changes occur, rather than polling endpoints repeatedly.
+- **Structured Logging with Serilog:** Configured console and file sinks to trace API requests and integration errors during multi-client testing.
+
+---
+
+## Challenges & Solutions
+
+- **Multi-Client Data Contract Alignment:** Coordinating payloads across the Python AI component, Flutter mobile screens, and React web dashboard required evolving schemas cleanly (such as refactoring violation types into arrays and aligning DTOs across clients).
+- **Real-Time & Role Workflows:** Separating administrator and worker notification flows required clear JWT-authenticated endpoints paired with targeted SignalR hub updates.
+
+---
+
+## Links & Next Assets
+
+- **GitHub Repository:** [github.com/HoBaaMa/Observex](https://github.com/HoBaaMa/Observex)
+- **Visual Assets:** Curated screenshots of the React dashboard, Flutter screens, and exported ERD/architecture diagrams will be added upon final owner selection.
