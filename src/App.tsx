@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { registerLenis } from "./lib/lenis";
 import Index from "./pages/Index";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -19,6 +20,7 @@ const App = () => {
       lerp: 0.09,
       smoothWheel: true,
     });
+    registerLenis(lenis);
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -30,6 +32,7 @@ const App = () => {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      registerLenis(null);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

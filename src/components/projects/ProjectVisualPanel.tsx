@@ -49,9 +49,9 @@ export const ProjectVisualPanel = ({ project }: ProjectVisualPanelProps) => {
     const el = panelRef.current;
     if (!el) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (reduced || !fine) return;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fineQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let active = false;
 
     const onMove = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
@@ -68,11 +68,38 @@ export const ProjectVisualPanel = ({ project }: ProjectVisualPanelProps) => {
       el.style.transform = "";
     };
 
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
+    const attach = () => {
+      if (active) return;
+      active = true;
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerleave", onLeave);
+    };
+
+    const detach = () => {
+      if (!active) return;
+      active = false;
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
+      el.style.transition = "";
+      el.style.transform = "";
+    };
+
+    const syncEligibility = () => {
+      if (!motionQuery.matches && fineQuery.matches) {
+        attach();
+      } else {
+        detach();
+      }
+    };
+
+    syncEligibility();
+    motionQuery.addEventListener("change", syncEligibility);
+    fineQuery.addEventListener("change", syncEligibility);
+
+    return () => {
+      detach();
+      motionQuery.removeEventListener("change", syncEligibility);
+      fineQuery.removeEventListener("change", syncEligibility);
     };
   }, []);
 

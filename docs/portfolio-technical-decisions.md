@@ -1,8 +1,8 @@
 # Portfolio Technical Decisions & Performance Baseline
 
 **Phase:** 02 — Content Verification & Product Decisions  
-**Status:** Architecture & Infrastructure Evaluation  
-**Reference:** `Comprehensive-Portfolio-Audit-Report.md`
+**Status:** Pre-Redesign Architecture & Infrastructure Evaluation (historical baseline prior to the Violet & Butter rebuild; TypeScript `strict` mode, `@typescript-eslint/no-unused-vars`, `motion`, and Vite route/vendor chunking are now enabled in the rebuilt codebase)  
+**Reference:** Pre-redesign repository audit baseline (external phase-01 document, not tracked in this repository)
 
 ---
 
@@ -36,7 +36,7 @@
 
 ### 1.3 TypeScript Strict Mode
 
-- **Current State:** `tsconfig.json` and `tsconfig.app.json` disable `strict`, `noImplicitAny`, and `strictNullChecks`, and `eslint.config.js` disables `@typescript-eslint/no-unused-vars`.
+- **Pre-Redesign Baseline:** `tsconfig.json` and `tsconfig.app.json` disabled `strict`, `noImplicitAny`, and `strictNullChecks`, and `eslint.config.js` disabled `@typescript-eslint/no-unused-vars`. *(Updated in rebuild: strict mode and unused-vars linting are now enabled.)*
 - **Recommendation:** **Enable full TypeScript strict mode (`"strict": true`)** and re-enable unused-variable linting from day one of the rebuild.
 - **Rationale:** A portfolio with a structured data layer (`src/data/`) relies on strict null checks and interface enforcement to catch missing URLs, broken optional fields, and dead imports at compile time.
 

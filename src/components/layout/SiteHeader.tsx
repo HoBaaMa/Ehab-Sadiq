@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "@/data/portfolio";
+import { startLenis, stopLenis } from "@/lib/lenis";
+import { setBackgroundInert, trapTabFocus } from "@/lib/modalFocus";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -31,6 +33,7 @@ export const SiteHeader = () => {
   const prefersReducedMotion = useReducedMotion();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const themeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -54,24 +57,44 @@ export const SiteHeader = () => {
   }, []);
 
   useEffect(() => {
+    const mdQuery = window.matchMedia("(min-width: 768px)");
+    const onBreakpoint = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setMobileOpen(false);
+      }
+    };
+    if (mdQuery.matches) {
+      setMobileOpen(false);
+    }
+    mdQuery.addEventListener("change", onBreakpoint);
+    return () => mdQuery.removeEventListener("change", onBreakpoint);
+  }, []);
+
+  useEffect(() => {
     if (!mobileOpen) {
       document.body.style.overflow = "";
       return;
     }
 
     document.body.style.overflow = "hidden";
+    stopLenis();
+    const restoreInert = setBackgroundInert(["header", "main", "footer"]);
     closeButtonRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileOpen(false);
         menuButtonRef.current?.focus();
+        return;
       }
+      trapTabFocus(e, drawerRef.current);
     };
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
       document.body.style.overflow = "";
+      startLenis();
+      restoreInert();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileOpen]);
@@ -297,6 +320,7 @@ export const SiteHeader = () => {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            ref={drawerRef}
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: "100%" }}

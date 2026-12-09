@@ -13,15 +13,11 @@ export const ScrollTelemetry = () => {
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktopQuery = window.matchMedia("(min-width: 1081px) and (pointer: fine)");
-
-    if (motionQuery.matches || !desktopQuery.matches) {
-      return;
-    }
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let rafId = 0;
+    let running = false;
     let lastScrollY = window.scrollY;
     let smoothedDelta = 0;
     const samples: number[] = [];
@@ -35,9 +31,6 @@ export const ScrollTelemetry = () => {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-
-    resize();
-    window.addEventListener("resize", resize);
 
     const draw = () => {
       const currentY = window.scrollY;
@@ -84,11 +77,42 @@ export const ScrollTelemetry = () => {
       rafId = window.requestAnimationFrame(draw);
     };
 
-    rafId = window.requestAnimationFrame(draw);
+    const startLoop = () => {
+      if (running) return;
+      running = true;
+      lastScrollY = window.scrollY;
+      smoothedDelta = 0;
+      samples.length = 0;
+      resize();
+      window.addEventListener("resize", resize);
+      rafId = window.requestAnimationFrame(draw);
+    };
+
+    const stopLoop = () => {
+      if (!running) return;
+      running = false;
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+      window.removeEventListener("resize", resize);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
+
+    const syncEligibility = () => {
+      if (!motionQuery.matches && desktopQuery.matches) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+
+    syncEligibility();
+    motionQuery.addEventListener("change", syncEligibility);
+    desktopQuery.addEventListener("change", syncEligibility);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      stopLoop();
+      motionQuery.removeEventListener("change", syncEligibility);
+      desktopQuery.removeEventListener("change", syncEligibility);
     };
   }, []);
 

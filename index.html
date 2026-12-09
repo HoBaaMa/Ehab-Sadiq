@@ -105,11 +105,16 @@
     (function () {
       var d = document.getElementById('ld');
       if (!d) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('ehab-intro')) {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('ehab-intro')) {
+          d.remove();
+          return;
+        }
+        sessionStorage.setItem('ehab-intro', '1');
+      } catch (e) {
         d.remove();
         return;
       }
-      sessionStorage.setItem('ehab-intro', '1');
       document.body.style.overflow = 'hidden';
       requestAnimationFrame(function () {
         d.classList.add('go');
