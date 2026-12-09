@@ -6,6 +6,8 @@ import { ChevronLeft, ChevronRight, Maximize2, Star, User, X } from "lucide-reac
 import upworkLogoLight from "@/assets/upwork-logo-light.png";
 import upworkLogoDark from "@/assets/upwork-logo-dark.png";
 import { testimonials } from "@/data/portfolio";
+import { startLenis, stopLenis } from "@/lib/lenis";
+import { setBackgroundInert, trapTabFocus } from "@/lib/modalFocus";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -60,6 +62,7 @@ export const ClientFeedbackSection = () => {
   const prefersReducedMotion = useReducedMotion();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
   const pointerStartRef = useRef<{ x: number; y: number; id: number } | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const arcLayerRef = useRef<SVGSVGElement>(null);
@@ -142,18 +145,24 @@ export const ClientFeedbackSection = () => {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    stopLenis();
+    const restoreInert = setBackgroundInert(["header", "main", "footer"]);
     closeButtonRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLightboxOpen(false);
         triggerRef.current?.focus();
+        return;
       }
+      trapTabFocus(e, lightboxRef.current);
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      startLenis();
+      restoreInert();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [lightboxOpen]);
@@ -571,6 +580,7 @@ export const ClientFeedbackSection = () => {
       <AnimatePresence>
         {lightboxOpen && current.screenshotSrc && (
           <motion.div
+            ref={lightboxRef}
             role="dialog"
             aria-modal="true"
             aria-label={`${current.source} review screenshot enlarged view`}

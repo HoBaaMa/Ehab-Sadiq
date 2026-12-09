@@ -1,8 +1,20 @@
+import observexCover from "@/assets/observex-cover.webp";
+import observexTeam from "@/assets/observex-team.webp";
+import observexClassDiagram from "@/assets/observex-class-diagram.jpg";
+
 ## Project Overview
 
 **Observex** is a multi-platform workplace safety monitoring system developed as a university graduation team project at **Nahda University (NUB)**, where it received a **Best Graduation Projects** award.
 
 The system brings together workplace safety monitoring, PPE/safety violation detection, real-time notifications, and management workflows for workers and safety administrators across a .NET backend, a React web dashboard, a Flutter mobile application, and Python-based AI/computer-vision components.
+
+<figure>
+  <img
+    src={observexCover}
+    alt="Observex — Your AI-Powered Safety Partner cover banner showing PPE helmet and gloves detection"
+  />
+  <figcaption>Observex project banner — AI-powered PPE &amp; workplace safety monitoring.</figcaption>
+</figure>
 
 ---
 
@@ -41,6 +53,15 @@ The backend solution (`Observex.sln`) is structured using **Clean Architecture**
 3. **Observex.Infrastructure** — Entity Framework Core persistence, SQL Server data access, and external integrations.
 4. **Observex.API** — Versioned REST controllers (`v1`), JWT authentication, SignalR `NotificationHub`, and Swagger/OpenAPI documentation.
 
+<figure>
+  <img
+    src={observexClassDiagram}
+    alt="Observex Domain Class Diagram showing abstract User, Worker, SafetyOfficer, Department, Camera, Violation, Notification, and domain enumerations"
+    className="block h-auto w-full rounded-[10px] bg-white p-3 object-contain"
+  />
+  <figcaption>Domain Class Diagram — Core entities (User, Worker, SafetyOfficer, Department, Camera, Violation, Notification), inheritance, and domain enumerations.</figcaption>
+</figure>
+
 ---
 
 ## Key Engineering Decisions
@@ -59,7 +80,14 @@ The backend solution (`Observex.sln`) is structured using **Clean Architecture**
 
 ---
 
-## Links & Next Assets
+## Team & Visuals
+
+<figure>
+  <img
+    src={observexTeam}
+    alt="Observex 4-person graduation project team at Nahda University wearing safety helmets and vests"
+  />
+  <figcaption>The 4-person Observex graduation project team at Nahda University (NUB) — Best Graduation Projects award.</figcaption>
+</figure>
 
 - **GitHub Repository:** [github.com/HoBaaMa/Observex](https://github.com/HoBaaMa/Observex)
-- **Visual Assets:** Curated screenshots of the React dashboard, Flutter screens, and exported ERD/architecture diagrams will be added upon final owner selection.

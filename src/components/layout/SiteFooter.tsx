@@ -160,7 +160,8 @@ export const SiteFooter = () => {
               href="#top"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
               }}
               className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-fg transition-colors hover:text-label"
             >

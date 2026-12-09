@@ -46,11 +46,11 @@ Ehab's original portfolio was dark-themed (`#131313` + `#a3f1f6`), which suits d
 | `--bg-invert` | `#F4F6F9` | Optional light/inverted section or Light Mode background |
 | `--fg` | `#F1F5F9` | Primary headings & body text on `--bg` (~17.1:1 contrast) |
 | `--fg-muted` | `#94A3B8` | Supporting descriptions & secondary copy on `--bg` (~7.3:1 contrast) |
-| `--fg-subtle` | `#64748B` | Dates, annotations, and metadata labels (~4.6:1 on `#0B0D10`, use `#94A3B8` on `--surface-2`) |
+| `--fg-subtle` | `#78879D` | Dates, annotations, and metadata labels (~5.1:1 on `#0B0D10`, use `#94A3B8` on `--surface-2`) |
 | `--accent` | `#22D3EE` | Primary brand signal (electric cyan — evolved from `#a3f1f6`, ~11.4:1 on `#0B0D10`) |
 | `--accent-ink` | `#061318` | Dark ink used on solid `--accent` buttons and marquee strip (~12.1:1 contrast) |
 | `--accent-soft` | `rgba(34, 211, 238, 0.12)` | Subtle badge/chip tint and hover glow |
-| `--accent-light-safe` | `#0891B2` | Cyan darkened for WCAG AA text/borders if `--bg-invert` light surfaces are used |
+| `--accent-light-safe` | `#0E7490` | Cyan darkened for WCAG AA text/borders (~5.0:1) if `--bg-invert` light surfaces are used |
 | `--border` | `#1E2530` | Standard 1px structural hairlines & card borders |
 | `--border-strong` | `#334155` | Hover borders, active inputs, registration marks |
 | `--nav-bg` | `rgba(11, 13, 16, 0.82)` | Sticky header backdrop (`backdrop-filter: blur(12px)`) |

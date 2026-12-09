@@ -5,7 +5,7 @@ import { useEffect } from "react";
  * and applies `.is-revealed` once when they enter the viewport.
  * Falls back immediately when prefers-reduced-motion is active.
  */
-export function useTextReveals() {
+export function useTextReveals(triggerKey?: string) {
   useEffect(() => {
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>("[data-heading-focus], [data-text-reveal]"),
@@ -32,5 +32,5 @@ export function useTextReveals() {
 
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [triggerKey]);
 }

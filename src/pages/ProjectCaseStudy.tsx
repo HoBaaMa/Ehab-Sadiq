@@ -8,6 +8,8 @@ import { ProjectVisualPanel } from "@/components/projects/ProjectVisualPanel";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { useTextReveals } from "@/hooks/useTextReveals";
+import { scrollToTopImmediate } from "@/lib/lenis";
 import NotFound from "@/pages/NotFound";
 
 const mdxComponents = {
@@ -51,11 +53,26 @@ const mdxComponents = {
       {...props}
     />
   ),
+  figure: (props: ComponentPropsWithoutRef<"figure">) => (
+    <figure className="mt-6 overflow-hidden rounded-card border border-border bg-surface p-2.5" {...props} />
+  ),
+  figcaption: (props: ComponentPropsWithoutRef<"figcaption">) => (
+    <figcaption className="mt-2.5 px-1 font-mono text-[12px] text-muted" {...props} />
+  ),
+  img: (props: ComponentPropsWithoutRef<"img">) => (
+    <img
+      loading="lazy"
+      decoding="async"
+      className="block h-auto w-full rounded-[10px] object-cover"
+      {...props}
+    />
+  ),
 };
 
 const ProjectCaseStudy = () => {
   const { slug } = useParams<{ slug: string }>();
   const prefersReducedMotion = useReducedMotion();
+  useTextReveals(slug);
 
   const projectIndex = projects.findIndex((p) => p.slug === slug);
   const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
@@ -64,12 +81,15 @@ const ProjectCaseStudy = () => {
     projectIndex >= 0 ? projects[(projectIndex + 1) % projects.length] : undefined;
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    scrollToTopImmediate();
   }, [slug]);
 
   useEffect(() => {
-    if (project) {
-      document.title = `${project.title} — Case Study | Ehab Sadiq`;
+    if (!project) return;
+    document.title = `${project.title} — Case Study | Ehab Sadiq`;
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = `https://ehab-sadiq.me/projects/${project.slug}`;
     }
   }, [project]);
 

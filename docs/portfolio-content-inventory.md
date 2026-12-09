@@ -2,7 +2,7 @@
 
 **Phase:** 02 — Content Verification & Product Decisions  
 **Status:** Pre-Redesign Content Foundation  
-**Reference:** `Comprehensive-Portfolio-Audit-Report.md`
+**Reference:** Pre-redesign repository audit baseline (external phase-01 document, not tracked in this repository)
 
 > **Verification Legend**
 > - **Verified:** Directly observed in repository files, `public/EHAB-SADIQ-CV.pdf`, or public GitHub repository inspection.

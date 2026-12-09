@@ -24,6 +24,10 @@ const Index = () => {
 
   useEffect(() => {
     document.title = "Ehab Sadiq — .NET Backend & Full-Stack Developer";
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = "https://ehab-sadiq.me/";
+    }
   }, []);
 
   useEffect(() => {
