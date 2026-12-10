@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, services } from "@/data/portfolio";
+import { profile, services, skillGroups } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 const manifestoWords =
@@ -100,9 +100,13 @@ export const AboutServicesSkillsSection = () => {
             <h3 className="font-mono text-[12px] font-normal text-label">services</h3>
             <ol className="mt-4 divide-y divide-border-soft border-y border-border">
               {services.map((service) => (
-                <li key={service.id} data-text-reveal className="py-4">
+                <li
+                  key={service.id}
+                  data-text-reveal
+                  className="group rounded-control px-2 py-4 transition-colors duration-200 hover:bg-surface-2/60"
+                >
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[12px] font-normal text-label">
+                    <span className="font-mono text-[12px] font-normal text-label transition-transform duration-200 group-hover:translate-x-0.5">
                       {service.index}
                     </span>
                     <h4 className="font-display text-[20px] font-bold text-fg">{service.title}</h4>
@@ -113,6 +117,39 @@ export const AboutServicesSkillsSection = () => {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+
+        {/* Compact Technical Skills Matrix */}
+        <div className="mt-12 border-t border-border pt-10">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="font-mono text-[12px] font-normal text-label">technical skills</h3>
+            <span className="font-mono text-[12px] text-muted">
+              core stack across backend, data, architecture &amp; web
+            </span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {skillGroups.map((group) => (
+              <div
+                key={group.id}
+                data-text-reveal
+                className="rounded-card border border-border bg-surface p-4"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-wider text-label">
+                  {group.category}
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={`${group.category} skills`}>
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-chip border border-border-soft bg-surface-2 px-2.5 py-1 font-mono text-[12px] text-fg"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -6,8 +6,6 @@ import { ChevronLeft, ChevronRight, Maximize2, Star, User, X } from "lucide-reac
 import upworkLogoLight from "@/assets/upwork-logo-light.png";
 import upworkLogoDark from "@/assets/upwork-logo-dark.png";
 import { testimonials } from "@/data/portfolio";
-import { startLenis, stopLenis } from "@/lib/lenis";
-import { setBackgroundInert, trapTabFocus } from "@/lib/modalFocus";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -62,7 +60,6 @@ export const ClientFeedbackSection = () => {
   const prefersReducedMotion = useReducedMotion();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const lightboxRef = useRef<HTMLDivElement>(null);
   const pointerStartRef = useRef<{ x: number; y: number; id: number } | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const arcLayerRef = useRef<SVGSVGElement>(null);
@@ -145,24 +142,18 @@ export const ClientFeedbackSection = () => {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    stopLenis();
-    const restoreInert = setBackgroundInert(["header", "main", "footer"]);
     closeButtonRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLightboxOpen(false);
         triggerRef.current?.focus();
-        return;
       }
-      trapTabFocus(e, lightboxRef.current);
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      startLenis();
-      restoreInert();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [lightboxOpen]);
@@ -274,10 +265,6 @@ export const ClientFeedbackSection = () => {
                 draggable={false}
                 className="block h-auto w-full object-contain"
               />
-              <span className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded-chip border border-[#D6CFE8] bg-[#F9F7FD] px-3 py-1 font-mono text-[11px] text-[#17102B] transition-colors group-hover/img:border-[#7048FF]">
-                <Maximize2 className="h-3 w-3 text-[#5A2FE0]" aria-hidden="true" />
-                <span>tap to enlarge</span>
-              </span>
             </button>
           )}
 
@@ -286,6 +273,16 @@ export const ClientFeedbackSection = () => {
               rating:{" "}
               <strong className="font-normal text-fg">{current.rating.toFixed(1)} / 5.0</strong>
             </span>
+            {current.screenshotSrc && (
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-chip border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[11px] text-fg transition-colors hover:border-accent hover:text-label"
+              >
+                <Maximize2 className="h-3 w-3 text-label" aria-hidden="true" />
+                <span>tap to enlarge</span>
+              </button>
+            )}
             <span>source: {current.source.toUpperCase()}</span>
           </figcaption>
         </figure>
@@ -315,7 +312,7 @@ export const ClientFeedbackSection = () => {
         </div>
 
         {/* Exact Verbatim Quote */}
-        <blockquote className="mt-5">
+        <blockquote className="mt-5 min-h-[150px] sm:min-h-[175px]">
           <span
             aria-hidden="true"
             className="block font-display text-3xl font-bold leading-none text-accent sm:text-4xl"
@@ -535,7 +532,7 @@ export const ClientFeedbackSection = () => {
                       <span
                         className={cn(
                           "block h-2.5 rounded-chip transition-all duration-200",
-                          idx === activeIndex ? "w-7 bg-accent" : "w-2.5 bg-border hover:bg-muted",
+                          idx === activeIndex ? "w-7 bg-accent" : "w-2.5 bg-muted/45 hover:bg-muted",
                         )}
                       />
                     </button>
@@ -554,7 +551,7 @@ export const ClientFeedbackSection = () => {
                     onClick={handlePrev}
                     disabled={isFirst}
                     aria-label="Previous review"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-chip border border-border bg-surface text-fg transition-colors hover:border-accent hover:text-label disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-border disabled:hover:text-fg"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-chip border border-border bg-surface text-fg transition-colors hover:border-accent hover:text-label disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:text-fg"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -563,7 +560,7 @@ export const ClientFeedbackSection = () => {
                     onClick={handleNext}
                     disabled={isLast}
                     aria-label="Next review"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-chip border border-border bg-surface text-fg transition-colors hover:border-accent hover:text-label disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-border disabled:hover:text-fg"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-chip border border-border bg-surface text-fg transition-colors hover:border-accent hover:text-label disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:text-fg"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -580,7 +577,6 @@ export const ClientFeedbackSection = () => {
       <AnimatePresence>
         {lightboxOpen && current.screenshotSrc && (
           <motion.div
-            ref={lightboxRef}
             role="dialog"
             aria-modal="true"
             aria-label={`${current.source} review screenshot enlarged view`}

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowRight, Download } from "lucide-react";
-import { profile } from "@/data/portfolio";
+import { pipelineSteps, profile } from "@/data/portfolio";
 
 const firstLetters = Array.from("Ehab");
 const lastLetters = Array.from("Sadiq");
@@ -183,37 +183,68 @@ export const HeroSection = () => {
           </span>
         </h1>
 
-        {/* 3. Lower Statement + CTAs */}
-        <div data-hero-stagger className="mt-8 sm:mt-11">
-          <p className="max-w-[48ch] text-[16px] font-medium leading-[1.55] text-muted sm:text-[18px]">
-            Building{" "}
-            <span className="squiggle-accent text-fg">reliable backend systems</span>,
-            ASP.NET Core REST APIs, and full-stack web applications — engineered with{" "}
-            <span className="text-fg">Clean Architecture</span> from SQL schema to interface.
-          </p>
+        {/* 3. Lower Statement + CTAs + Desktop Architecture Pipeline Card */}
+        <div
+          data-hero-stagger
+          className="mt-8 grid gap-8 sm:mt-11 lg:grid-cols-[1.15fr_0.85fr] lg:items-end"
+        >
+          <div>
+            <p className="max-w-[48ch] text-[16px] font-medium leading-[1.55] text-muted sm:text-[18px]">
+              Building{" "}
+              <span className="squiggle-accent text-fg">reliable backend systems</span>,
+              ASP.NET Core REST APIs, and full-stack web applications — engineered with{" "}
+              <span className="text-fg">Clean Architecture</span> from SQL schema to interface.
+            </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={scrollToProjects}
-              className="accent-glow group inline-flex min-h-[44px] items-center gap-2 rounded-chip bg-accent px-6 py-2.5 text-[14px] font-medium text-accent-ink transition-transform duration-200 ease-editorial hover:-translate-y-0.5"
-            >
-              <span>Explore Work</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </button>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={scrollToProjects}
+                className="accent-glow group inline-flex min-h-[44px] items-center gap-2 rounded-chip bg-accent px-6 py-2.5 text-[14px] font-medium text-accent-ink transition-transform duration-200 ease-editorial hover:-translate-y-0.5"
+              >
+                <span>Explore Work</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </button>
 
-            <a
-              href={profile.resumeUrl}
-              download
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-chip border border-border bg-surface px-6 py-2.5 text-[14px] font-medium text-fg transition-all duration-200 ease-editorial hover:-translate-y-0.5 hover:border-accent"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
+              <a
+                href={profile.resumeUrl}
+                download
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-chip border border-border bg-surface px-6 py-2.5 text-[14px] font-medium text-fg transition-all duration-200 ease-editorial hover:-translate-y-0.5 hover:border-accent"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
+            </div>
           </div>
+
+          <aside
+            aria-label="Engineering delivery pipeline"
+            className="hidden rounded-card border border-border bg-surface/80 p-5 backdrop-blur-sm lg:block"
+          >
+            <div className="flex items-center justify-between border-b border-border-soft pb-3 font-mono text-[11px] uppercase tracking-wider text-label">
+              <span>.net delivery pipeline</span>
+              <span className="inline-flex items-center gap-1.5 text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden="true" />
+                clean architecture
+              </span>
+            </div>
+            <ol className="mt-3.5 grid grid-cols-2 gap-2.5">
+              {pipelineSteps.map((step, idx) => (
+                <li
+                  key={step.id}
+                  className="rounded-control border border-border-soft bg-surface-2/70 px-3 py-2.5"
+                >
+                  <span className="block font-mono text-[10px] text-label">0{idx + 1}</span>
+                  <span className="mt-0.5 block font-mono text-[12px] font-medium text-fg">
+                    {step.label}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </aside>
         </div>
 
         {/* 4. Hero Footer Cue (animated scroll line + proof caption) */}

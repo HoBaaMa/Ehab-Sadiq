@@ -1,7 +1,7 @@
 import { Suspense, useEffect, type ComponentPropsWithoutRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Github, Lock } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { projectMdxRegistry } from "@/content/projects";
 import { ProjectVisualPanel } from "@/components/projects/ProjectVisualPanel";
@@ -166,16 +166,28 @@ const ProjectCaseStudy = () => {
                 </ul>
 
                 <div className="mt-6 flex flex-col gap-2.5 border-t border-border-soft pt-5">
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-chip bg-accent px-4 py-2.5 font-mono text-xs font-medium text-accent-ink transition-transform hover:-translate-y-0.5"
+                  {project.repoPrivate ? (
+                    <button
+                      type="button"
+                      disabled
+                      aria-label={`${project.title} repository is private`}
+                      className="inline-flex min-h-[44px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-chip border border-border bg-surface-2 px-4 py-2.5 font-mono text-xs text-muted opacity-65"
                     >
-                      <Github className="h-4 w-4" aria-hidden="true" />
-                      <span>view repository</span>
-                    </a>
+                      <Lock className="h-4 w-4" aria-hidden="true" />
+                      <span>view repository (Private)</span>
+                    </button>
+                  ) : (
+                    project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-chip bg-accent px-4 py-2.5 font-mono text-xs font-medium text-accent-ink transition-transform hover:-translate-y-0.5"
+                      >
+                        <Github className="h-4 w-4" aria-hidden="true" />
+                        <span>view repository</span>
+                      </a>
+                    )
                   )}
                   {project.liveUrl && (
                     <a
