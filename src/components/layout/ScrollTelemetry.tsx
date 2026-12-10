@@ -25,9 +25,9 @@ export const ScrollTelemetry = () => {
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const height = window.innerHeight;
-      canvas.width = 54 * dpr;
+      canvas.width = 34 * dpr;
       canvas.height = height * dpr;
-      canvas.style.width = "54px";
+      canvas.style.width = "34px";
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
@@ -38,7 +38,7 @@ export const ScrollTelemetry = () => {
       lastScrollY = currentY;
 
       smoothedDelta += (rawDelta - smoothedDelta) * 0.22;
-      const clamped = Math.max(-22, Math.min(22, smoothedDelta * 0.85));
+      const clamped = Math.max(-12, Math.min(12, smoothedDelta * 0.55));
 
       samples.unshift(clamped);
       const maxPoints = Math.ceil(window.innerHeight / 2);
@@ -46,7 +46,7 @@ export const ScrollTelemetry = () => {
         samples.length = maxPoints;
       }
 
-      const w = 54;
+      const w = 34;
       const h = window.innerHeight;
       const centerX = w / 2;
 
@@ -120,7 +120,7 @@ export const ScrollTelemetry = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed right-2 top-0 z-30 hidden opacity-55 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] min-[1081px]:block"
+      className="pointer-events-none fixed right-1 top-0 z-30 hidden opacity-50 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] min-[1081px]:block"
     />
   );
 };

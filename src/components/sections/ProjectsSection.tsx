@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, Lock } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { ProjectVisualPanel } from "@/components/projects/ProjectVisualPanel";
 
@@ -137,16 +137,28 @@ export const ProjectsSection = () => {
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
 
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-chip border border-border bg-surface-2 px-4 py-2 text-[14px] font-medium text-fg transition-colors hover:border-accent"
+                  {project.repoPrivate ? (
+                    <button
+                      type="button"
+                      disabled
+                      aria-label={`${project.title} GitHub repository is private`}
+                      className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-1.5 rounded-chip border border-border bg-surface-2 px-4 py-2 text-[14px] font-medium text-muted opacity-65"
                     >
-                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>GitHub</span>
-                    </a>
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>GitHub (Private)</span>
+                    </button>
+                  ) : (
+                    project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-chip border border-border bg-surface-2 px-4 py-2 text-[14px] font-medium text-fg transition-colors hover:border-accent"
+                      >
+                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>GitHub</span>
+                      </a>
+                    )
                   )}
 
                   {project.liveUrl && (

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTextReveals } from "@/hooks/useTextReveals";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -11,12 +11,6 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { AboutServicesSkillsSection } from "@/components/sections/AboutServicesSkillsSection";
 import { CredentialsSection } from "@/components/sections/CredentialsSection";
 import { ClientFeedbackSection } from "@/components/sections/ClientFeedbackSection";
-
-const PortfolioCompanion = lazy(() =>
-  import("@/components/layout/PortfolioCompanion").then((m) => ({
-    default: m.PortfolioCompanion,
-  })),
-);
 
 const Index = () => {
   const { hash } = useLocation();
@@ -61,10 +55,6 @@ const Index = () => {
       </main>
 
       <SiteFooter />
-
-      <Suspense fallback={null}>
-        <PortfolioCompanion />
-      </Suspense>
     </div>
   );
 };

@@ -67,11 +67,9 @@ export const profile: PersonalProfile = {
       id: "freelancer",
       platform: "freelancer",
       label: "Freelancer",
-      url: "https://www.freelancer.com/login",
+      url: "https://www.freelancer.com/u/EhabS19",
       showInHeader: false,
       showInContact: true,
-      isTemporaryPlaceholder: true,
-      note: "Temporary placeholder link — replace with public Freelancer profile URL before final launch",
     },
   ],
 };
@@ -114,7 +112,7 @@ export const projects: ProjectSummary[] = [
       "Flutter",
     ],
     visualType: "observex-architecture",
-    repoUrl: "https://github.com/HoBaaMa/Observex",
+    repoPrivate: true,
     award: "Best Graduation Projects Award — Nahda University (NUB)",
     order: 1,
   },
@@ -180,8 +178,6 @@ export const projects: ProjectSummary[] = [
     visualType: "eurofabrics-preview",
     thumbnailSrc: euroFabricsThumb,
     thumbnailAlt: "EuroFabrics WordPress and WooCommerce storefront preview",
-    liveUrl: "https://eurofabrics.co.uk/",
-    liveLabel: "Live Website",
     order: 4,
   },
 ];
@@ -389,7 +385,7 @@ export const testimonials: Testimonial[] = [
     screenshotSrc: upworkReviewTranslation1,
     screenshotAlt:
       "Original Upwork client review screenshot showing a 5.0 star rating for English to Arabic Translation.",
-    verifiedPermission: true,
+    verifiedPermission: false,
   },
   {
     id: "upwork-review-translation-2",
@@ -402,6 +398,6 @@ export const testimonials: Testimonial[] = [
     screenshotSrc: upworkReviewTranslation2,
     screenshotAlt:
       "Original Upwork client review screenshot showing a 5.0 star rating for English to Arabic Translation.",
-    verifiedPermission: true,
+    verifiedPermission: false,
   },
 ];

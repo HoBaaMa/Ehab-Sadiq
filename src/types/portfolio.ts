@@ -53,6 +53,7 @@ export interface ProjectSummary {
   thumbnailSrc?: string;
   thumbnailAlt?: string;
   repoUrl?: string;
+  repoPrivate?: boolean;
   liveUrl?: string;
   liveLabel?: string;
   award?: string;

@@ -287,15 +287,29 @@ export const ProjectVisualPanel = ({ project }: ProjectVisualPanelProps) => {
       )}
 
       {project.visualType === "eurofabrics-preview" && project.thumbnailSrc && (
-        <img
-          src={project.thumbnailSrc}
-          alt={project.thumbnailAlt ?? project.title}
-          width={1400}
-          height={1000}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-editorial group-hover/panel:scale-[1.03]"
-        />
+        <div className="flex h-full w-full flex-col bg-[#120D21] p-3">
+          <div className="flex items-center justify-between rounded-t-[8px] border border-b-0 border-border bg-surface px-3 py-1.5">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2 w-2 rounded-full bg-muted/40" />
+              <span className="h-2 w-2 rounded-full bg-muted/40" />
+              <span className="h-2 w-2 rounded-full bg-highlight/80" />
+            </div>
+            <span className="font-mono text-[10px] text-muted">
+              wordpress · woocommerce storefront
+            </span>
+          </div>
+          <div className="min-h-0 flex-1 overflow-hidden rounded-b-[8px] border border-border bg-white p-1.5">
+            <img
+              src={project.thumbnailSrc}
+              alt={project.thumbnailAlt ?? project.title}
+              width={1400}
+              height={1000}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain object-top transition-transform duration-500 ease-editorial group-hover/panel:scale-[1.02]"
+            />
+          </div>
+        </div>
       )}
     </div>
   );
