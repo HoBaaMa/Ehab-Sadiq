@@ -234,13 +234,13 @@ export const ClientFeedbackSection = () => {
         {/* Backing Card Layer 1 (outermost, counter-rotated, subtle violet edge) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-1 -translate-x-2 translate-y-1.5 -rotate-3 rounded-card border border-[#7048FF]/30 bg-[#0F0B1C]/75 shadow-[0_14px_34px_rgba(0,0,0,0.35)] sm:-translate-x-3 sm:translate-y-2 sm:-rotate-6"
+          className="pointer-events-none absolute inset-1 -translate-x-2 translate-y-1.5 -rotate-3 rounded-card border border-[#7048FF]/30 bg-[#0b0b0c]/75 shadow-[0_14px_34px_rgba(0,0,0,0.35)] sm:-translate-x-3 sm:translate-y-2 sm:-rotate-6"
         />
 
         {/* Backing Card Layer 2 (middle, clockwise rotation, subtle dark translucent surface) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0.5 translate-x-2 translate-y-2 rotate-2 rounded-card border border-[#A78BFF]/20 bg-[#181228]/80 shadow-[0_14px_34px_rgba(0,0,0,0.3)] sm:translate-x-3 sm:translate-y-2.5 sm:rotate-3"
+          className="pointer-events-none absolute inset-0.5 translate-x-2 translate-y-2 rotate-2 rounded-card border border-[#9b8cff]/20 bg-[#161618]/80 shadow-[0_14px_34px_rgba(0,0,0,0.3)] sm:translate-x-3 sm:translate-y-2.5 sm:rotate-3"
         />
 
         <figure className="relative z-10 m-0 rounded-card border border-[#7048FF]/45 bg-surface p-3 shadow-[0_20px_48px_-16px_rgba(0,0,0,0.4),0_0_24px_-8px_rgba(112,72,255,0.22)] transition-transform duration-300 ease-editorial sm:p-4 lg:-rotate-1 lg:hover:rotate-0">
@@ -393,17 +393,17 @@ export const ClientFeedbackSection = () => {
           <defs>
             <linearGradient id="fb-arc-tl" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#7048FF" stopOpacity="0.25" />
-              <stop offset="50%" stopColor="#A78BFF" stopOpacity="0.9" />
+              <stop offset="50%" stopColor="#9b8cff" stopOpacity="0.9" />
               <stop offset="100%" stopColor="#7048FF" stopOpacity="0.25" />
             </linearGradient>
             <linearGradient id="fb-arc-tr" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#7048FF" stopOpacity="0.25" />
-              <stop offset="50%" stopColor="#A78BFF" stopOpacity="0.95" />
+              <stop offset="50%" stopColor="#9b8cff" stopOpacity="0.95" />
               <stop offset="100%" stopColor="#7048FF" stopOpacity="0.25" />
             </linearGradient>
             <linearGradient id="fb-arc-bl" x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#7048FF" stopOpacity="0.25" />
-              <stop offset="50%" stopColor="#A78BFF" stopOpacity="0.95" />
+              <stop offset="50%" stopColor="#9b8cff" stopOpacity="0.95" />
               <stop offset="100%" stopColor="#7048FF" stopOpacity="0.25" />
             </linearGradient>
           </defs>
@@ -420,7 +420,7 @@ export const ClientFeedbackSection = () => {
             pathLength={100}
             d="M 220 0 C 210 120, 125 215, 0 260"
             fill="none"
-            stroke="#FFD84D"
+            stroke="#9b8cff"
             strokeOpacity="0.7"
             strokeWidth="2.2"
             strokeLinecap="round"
@@ -439,7 +439,7 @@ export const ClientFeedbackSection = () => {
             pathLength={100}
             d="M 880 0 C 995 55, 1115 140, 1200 260"
             fill="none"
-            stroke="#A78BFF"
+            stroke="#9b8cff"
             strokeWidth="2.6"
             strokeLinecap="round"
             className="fb-arc-pulse fb-arc-pulse--delay-1"
@@ -457,7 +457,7 @@ export const ClientFeedbackSection = () => {
             pathLength={100}
             d="M 0 490 C 110 585, 230 660, 360 720"
             fill="none"
-            stroke="#A78BFF"
+            stroke="#9b8cff"
             strokeWidth="2.6"
             strokeLinecap="round"
             className="fb-arc-pulse fb-arc-pulse--delay-2"

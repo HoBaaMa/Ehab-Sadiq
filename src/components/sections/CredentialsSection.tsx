@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Award, GraduationCap } from "lucide-react";
-import { certifications, education, experiences } from "@/data/portfolio";
+import { GraduationCap } from "lucide-react";
+import { education, experiences } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -95,8 +95,8 @@ export const CredentialsSection = () => {
           </p>
         </div>
 
-        {/* Education Highlight + 3 Programs (16px card gap) */}
-        <div className="mb-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        {/* Education Highlight */}
+        <div className="mb-6">
           <div className="card-surface p-6 md:p-8">
             <div className="flex items-center gap-2.5 font-mono text-xs text-label">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
@@ -114,29 +114,6 @@ export const CredentialsSection = () => {
                 gpa: {education.gpa}
               </span>
             </div>
-          </div>
-
-          <div className="card-surface p-6 md:p-8">
-            <div className="flex items-center gap-2.5 font-mono text-xs text-label">
-              <Award className="h-4 w-4" aria-hidden="true" />
-              <span>certifications &amp; programs</span>
-            </div>
-            <ul className="mt-4 divide-y divide-border-soft">
-              {certifications.map((cert) => (
-                <li
-                  key={cert.id}
-                  className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0"
-                >
-                  <div>
-                    <p className="font-display text-base font-bold text-fg">{cert.title}</p>
-                    <p className="font-mono text-xs text-muted">{cert.issuer}</p>
-                  </div>
-                  <span className="shrink-0 rounded-chip border border-border bg-surface-2 px-3 py-1 font-mono text-[11px] text-muted">
-                    {cert.category}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 

@@ -161,6 +161,29 @@ export const projects: ProjectSummary[] = [
     order: 3,
   },
   {
+    slug: "verone",
+    title: "Veroné",
+    badge: "Bilingual E-Commerce & Admin",
+    category: "fullstack-web",
+    roleLabel: "Solo Frontend & Architecture Developer",
+    summary:
+      "Bilingual (EN/AR) skincare e-commerce storefront and code-split admin dashboard built with React 19, TypeScript, Tailwind CSS 4, and Zustand, backed by swappable service contracts ready for ASP.NET Core integration.",
+    techStack: [
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Zustand",
+      "React Router 8",
+      "Vite 8",
+      "i18n (EN/AR)",
+    ],
+    visualType: "verone-showcase",
+    repoUrl: "https://github.com/HoBaaMa/Verone",
+    liveUrl: "https://verone-mauve.vercel.app",
+    liveLabel: "Live Demo",
+    order: 4,
+  },
+  {
     slug: "eurofabrics",
     title: "EuroFabrics",
     badge: "Freelance Client Project",
@@ -178,7 +201,7 @@ export const projects: ProjectSummary[] = [
     visualType: "eurofabrics-preview",
     thumbnailSrc: euroFabricsThumb,
     thumbnailAlt: "EuroFabrics WordPress and WooCommerce storefront preview",
-    order: 4,
+    order: 5,
   },
 ];
 

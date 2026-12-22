@@ -10,6 +10,7 @@ import { MarqueeStrip } from "@/components/sections/MarqueeStrip";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { AboutServicesSkillsSection } from "@/components/sections/AboutServicesSkillsSection";
 import { CredentialsSection } from "@/components/sections/CredentialsSection";
+import { CertificatesSection } from "@/components/sections/CertificatesSection";
 import { ClientFeedbackSection } from "@/components/sections/ClientFeedbackSection";
 
 const Index = () => {
@@ -46,10 +47,10 @@ const Index = () => {
 
       <main id="main-content" className="relative z-10">
         <HeroSection />
-        <MarqueeStrip variant="primary" />
         <ProjectsSection />
         <AboutServicesSkillsSection />
         <CredentialsSection />
+        <CertificatesSection />
         <ClientFeedbackSection />
         <MarqueeStrip variant="alt" />
       </main>
