@@ -79,7 +79,7 @@ export const CredentialsSection = () => {
         <div className="mb-6 flex flex-col gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p data-text-reveal className="font-mono text-[12px] font-normal text-label">
-              03 · track record
+              04 · experience
             </p>
             <h2
               id="background-heading"

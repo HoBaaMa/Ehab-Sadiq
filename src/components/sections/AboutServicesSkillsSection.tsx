@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, services, skillGroups } from "@/data/portfolio";
+import { profile, skillGroups } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 const manifestoWords =
@@ -48,75 +48,51 @@ export const AboutServicesSkillsSection = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-t border-border bg-surface/40 py-20 md:py-28"
+      className="border-t border-border py-20 md:py-28"
     >
       <div className="container">
-        <div className="mb-6 border-b border-border pb-6">
+        <div className="mb-8 border-b border-border pb-6">
           <p data-text-reveal className="font-mono text-[12px] font-normal text-label">
-            02 · capabilities
+            03 · about
           </p>
           <h2
             id="about-heading"
             data-heading-focus
             className="mt-2 font-display text-[28px] font-bold leading-[1.1] tracking-[-0.01em] text-fg md:text-[32px]"
           >
-            Engineering Focus &amp; Services
+            Engineering Focus
           </h2>
         </div>
 
-        {/* Scroll-Scrubbed Manifesto Lead */}
-        <p
-          ref={leadRef}
-          className="mb-8 max-w-[36ch] font-display text-[22px] font-bold leading-[1.25] tracking-[-0.01em] md:text-[26px]"
-        >
-          {manifestoWords.map((word, idx) => {
-            const isLit = idx < litCount;
-            const isAccentWord = word.startsWith("Clean") || word.startsWith("REST");
-            return (
-              <span
-                key={`${word}-${idx}`}
-                className={cn(
-                  "inline-block transition-colors duration-300 ease-editorial",
-                  isLit ? (isAccentWord ? "text-label" : "text-fg") : "text-muted/40",
-                )}
-              >
-                {word}
-                {idx < manifestoWords.length - 1 ? "\u00A0" : ""}
-              </span>
-            );
-          })}
-        </p>
+        <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          {/* Scroll-Scrubbed Manifesto Lead */}
+          <p
+            ref={leadRef}
+            className="max-w-[34ch] font-display text-[24px] font-bold leading-[1.22] tracking-[-0.015em] md:text-[30px]"
+          >
+            {manifestoWords.map((word, idx) => {
+              const isLit = idx < litCount;
+              const isAccentWord = word.startsWith("REST") || word.startsWith("SQL");
+              return (
+                <span
+                  key={`${word}-${idx}`}
+                  className={cn(
+                    "inline-block transition-colors duration-300 ease-editorial",
+                    isLit ? (isAccentWord ? "text-label" : "text-fg") : "text-muted/35",
+                  )}
+                >
+                  {word}
+                  {idx < manifestoWords.length - 1 ? "\u00A0" : ""}
+                </span>
+              );
+            })}
+          </p>
 
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-          {/* Left Column: About Bio */}
-          <div className="space-y-4 text-[16px] font-medium leading-[1.55] text-muted">
+          {/* About Bio Paragraphs */}
+          <div className="space-y-4 text-[16px] font-medium leading-[1.6] text-muted">
             {profile.aboutSummary.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
-          </div>
-
-          {/* Right Column: 5 Services */}
-          <div>
-            <h3 className="font-mono text-[12px] font-normal text-label">services</h3>
-            <ol className="mt-4 divide-y divide-border-soft border-y border-border">
-              {services.map((service) => (
-                <li
-                  key={service.id}
-                  data-text-reveal
-                  className="group rounded-control px-2 py-4 transition-colors duration-200 hover:bg-surface-2/60"
-                >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[12px] font-normal text-label transition-transform duration-200 group-hover:translate-x-0.5">
-                      {service.index}
-                    </span>
-                    <h4 className="font-display text-[20px] font-bold text-fg">{service.title}</h4>
-                  </div>
-                  <p className="mt-1.5 pl-7 text-[14px] font-medium leading-[1.5] text-muted">
-                    {service.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
 

@@ -166,7 +166,7 @@ export const CertificatesSection = () => {
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p data-text-reveal className="font-mono text-[12px] font-normal text-label">
-              certificates
+              05 · certificates
             </p>
             <h2
               id="certificates-heading"

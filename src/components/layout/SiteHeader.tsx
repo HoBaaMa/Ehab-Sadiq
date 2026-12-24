@@ -8,11 +8,12 @@ import { setBackgroundInert, trapTabFocus } from "@/lib/modalFocus";
 import { LogoMark } from "@/components/layout/LogoMark";
 
 const navItems = [
-  { num: "01", id: "projects", label: "work" },
-  { num: "02", id: "about", label: "services" },
-  { num: "03", id: "background", label: "track record" },
-  { num: "04", id: "feedback", label: "feedback" },
-  { num: "05", id: "contact", label: "contact" },
+  { num: "01", id: "projects", label: "projects" },
+  { num: "02", id: "services", label: "services" },
+  { num: "03", id: "about", label: "about" },
+  { num: "04", id: "background", label: "experience" },
+  { num: "05", id: "feedback", label: "feedback" },
+  { num: "06", id: "contact", label: "contact" },
 ];
 
 type ThemeMode = "light" | "dark";
@@ -196,12 +197,16 @@ export const SiteHeader = () => {
         data-compact={isScrolled || mobileOpen ? "" : undefined}
         className="pill-nav"
       >
-        {/* Floating morphing pill plate + integrated bottom progress bar */}
-        <i className="pill-nav__plate" aria-hidden="true">
-          <span
-            className="pill-nav__progress"
-            style={{ width: `${scrollProgress}%` }}
-          />
+        {/* Floating morphing pill plate + all-side dual-color glowing progress border */}
+        <i
+          className="pill-nav__plate"
+          aria-hidden="true"
+          style={{ "--p": `${scrollProgress}%` } as React.CSSProperties}
+        >
+          <span className="pill-nav__glow-top" />
+          <span className="pill-nav__glow-bottom" />
+          <span className="pill-nav__progress-top" />
+          <span className="pill-nav__progress-bottom" />
         </i>
 
         {/* Brand */}

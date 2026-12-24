@@ -1,6 +1,15 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import ehabPortrait from "@/assets/ehab-portrait.webp";
+import {
+  EHAB_VIEWBOX,
+  LOGO_E,
+  LOGO_S,
+  LOGO_VIEWBOX,
+  SADIQ_VIEWBOX,
+  WORDMARK_EHAB,
+  WORDMARK_SADIQ,
+} from "@/components/layout/LogoMark";
 import { profile } from "@/data/portfolio";
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -24,6 +33,7 @@ export const HeroSection = () => {
     if (motionQuery.matches) return;
 
     const person = node.querySelector<HTMLElement>(".poster-hero__person");
+    const watermark = node.querySelector<HTMLElement>(".poster-hero__mark");
     const words = Array.from(node.querySelectorAll<HTMLElement>(".poster-hero__word"));
     const lights = Array.from(node.querySelectorAll<HTMLElement>(".poster-hero__light i"));
 
@@ -50,7 +60,7 @@ export const HeroSection = () => {
       lastTime = now;
 
       const isMobile = window.innerWidth <= 860;
-      const scroll = isMobile ? 0 : clamp(window.scrollY / Math.max(1, node.offsetHeight));
+      const scroll = clamp(window.scrollY / Math.max(1, node.offsetHeight));
       const lerpFactor = 1 - Math.exp(-5 * dt);
       x += (goalX - x) * lerpFactor;
       y += (goalY - y) * lerpFactor;
@@ -72,16 +82,22 @@ export const HeroSection = () => {
         }
       });
 
-      words.forEach((word, index) => {
+      if (watermark) {
         if (isMobile) {
-          word.style.transform = "";
-          word.style.opacity = "";
-          return;
+          watermark.style.transform = "";
+        } else {
+          watermark.style.transform = `translate3d(${(-x * 16).toFixed(1)}px, ${(-y * 10 - scroll * vh * 0.04).toFixed(1)}px, 0)`;
         }
+      }
+
+      words.forEach((word, index) => {
         const side = index === 0 ? -1 : 1;
-        const spread = side * scroll * window.innerWidth * 0.15;
-        word.style.transform = `translate3d(${(spread - x * 24).toFixed(1)}px, ${(scroll * vh * 0.16).toFixed(1)}px, 0)`;
-        word.style.opacity = clamp(1 - scroll * 1.15).toFixed(3);
+        const spreadFactor = isMobile ? 0.26 : 0.15;
+        const spread = side * scroll * window.innerWidth * spreadFactor;
+        const parallaxX = isMobile ? 0 : x * 24;
+        const driftY = scroll * vh * (isMobile ? 0.1 : 0.16);
+        word.style.transform = `translate3d(${(spread - parallaxX).toFixed(1)}px, ${driftY.toFixed(1)}px, 0)`;
+        word.style.opacity = clamp(1 - scroll * (isMobile ? 1.25 : 1.15)).toFixed(3);
       });
 
       rafId = window.requestAnimationFrame(tick);
@@ -93,7 +109,7 @@ export const HeroSection = () => {
       active = false;
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onPointerMove);
-      [person, ...lights, ...words].forEach((el) => {
+      [person, watermark, ...lights, ...words].forEach((el) => {
         if (!el) return;
         el.style.transform = "";
         el.style.opacity = "";
@@ -185,25 +201,64 @@ export const HeroSection = () => {
         </span>
       </p>
 
-      {/* Split Display Name flanking the Portrait */}
-      <h1 id="hero-title" aria-label={profile.fullName} className="poster-hero__name font-display">
+      {/* Split Custom Geometric SVG Wordmark flanking the Portrait (0 KB extra webfont) */}
+      <h1 id="hero-title" aria-label={profile.fullName} className="poster-hero__name">
         <span className="poster-hero__word" aria-hidden="true">
-          <span className="text-fg">Ehab</span>
+          <svg
+            viewBox={EHAB_VIEWBOX}
+            className="poster-hero__wordmark poster-hero__wordmark--ehab"
+            aria-hidden="true"
+          >
+            <path d={WORDMARK_EHAB} fill="var(--text)" fillRule="evenodd" />
+          </svg>
         </span>
         <span className="poster-hero__word" aria-hidden="true">
-          <em className="pointer-events-auto inline-block cursor-default not-italic text-transparent [-webkit-text-stroke:1.5px_var(--text)] transition-all duration-500 ease-editorial hover:text-accent hover:[-webkit-text-stroke-color:var(--accent)]">
-            Sadiq
-          </em>
+          <svg
+            viewBox={SADIQ_VIEWBOX}
+            className="poster-hero__wordmark poster-hero__wordmark--sadiq pointer-events-auto cursor-default"
+            aria-hidden="true"
+          >
+            <path d={WORDMARK_SADIQ} fillRule="evenodd" />
+          </svg>
         </span>
       </h1>
 
-      {/* Centered Portrait + Orbiting Halo Ring */}
+      {/* Centered Portrait + Oversized ES Monogram Watermark */}
       <div className="poster-hero__figure">
         <div className="poster-hero__person">
-          <span className="poster-hero__ring" aria-hidden="true">
-            <i />
-            <i />
-          </span>
+          <div className="poster-hero__mark" aria-hidden="true">
+            <span className="poster-hero__halo" />
+            <svg viewBox={LOGO_VIEWBOX} fill="none" className="poster-hero__es">
+              {/* Base monogram silhouette */}
+              <path
+                d={LOGO_E}
+                fill="rgb(var(--text-rgb) / 3%)"
+                stroke="rgb(var(--text-rgb) / 16%)"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <path
+                d={LOGO_S}
+                fill="rgb(var(--accent-rgb) / 9%)"
+                stroke="rgb(var(--accent-rgb) / 36%)"
+                strokeWidth="1.25"
+                strokeLinejoin="round"
+              />
+              {/* Traveling light beams along the E and S outlines */}
+              <path
+                d={LOGO_E}
+                pathLength={1}
+                fill="none"
+                className="poster-hero__beam poster-hero__beam--e"
+              />
+              <path
+                d={LOGO_S}
+                pathLength={1}
+                fill="none"
+                className="poster-hero__beam poster-hero__beam--s"
+              />
+            </svg>
+          </div>
           <img
             src={ehabPortrait}
             alt="Ehab Sadiq portrait"

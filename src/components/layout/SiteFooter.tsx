@@ -50,7 +50,7 @@ export const SiteFooter = () => {
       <div className="container py-16 md:py-24">
         <div className="mb-6 border-b border-border pb-6">
           <p data-text-reveal className="font-mono text-[12px] font-normal text-label">
-            05 · contact
+            07 · contact
           </p>
           <h2
             data-heading-focus

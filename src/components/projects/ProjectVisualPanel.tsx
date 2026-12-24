@@ -252,48 +252,6 @@ export const ProjectVisualPanel = ({ project }: ProjectVisualPanelProps) => {
         </svg>
       )}
 
-      {project.visualType === "todo-api-crud" && (
-        <svg
-          viewBox="0 0 420 300"
-          className="h-full w-full p-4"
-          role="img"
-          aria-label="To-Do List Web API CRUD, JSON Patch, and custom validation diagram"
-        >
-          <text x="20" y="28" fill="#adaca9" fontFamily="JetBrains Mono, monospace" fontSize="10">
-            .NET 8 REST API · REPOSITORY PATTERN
-          </text>
-
-          <rect x="28" y="64" width="364" height="36" rx="8" fill="#161618" stroke="#7048FF" strokeWidth="1.3" data-svg-trace />
-          <text x="44" y="86" fill="#9b8cff" fontFamily="JetBrains Mono, monospace" fontSize="11">
-            GET
-          </text>
-          <text x="90" y="86" fill="#f2f1ee" fontFamily="JetBrains Mono, monospace" fontSize="11">
-            /api/todo &amp; /api/todo/date/&#123;date&#125;
-          </text>
-
-          <rect x="28" y="114" width="364" height="36" rx="8" fill="#161618" stroke="#2a2a2e" strokeWidth="1.2" data-svg-trace />
-          <text x="44" y="136" fill="#c9beff" fontFamily="JetBrains Mono, monospace" fontSize="11">
-            POST / PUT
-          </text>
-          <text x="132" y="136" fill="#f2f1ee" fontFamily="JetBrains Mono, monospace" fontSize="11">
-            Custom State &amp; Date Validation
-          </text>
-
-          <rect x="28" y="164" width="364" height="36" rx="8" fill="#161618" stroke="#2a2a2e" strokeWidth="1.2" data-svg-trace />
-          <text x="44" y="186" fill="#9b8cff" fontFamily="JetBrains Mono, monospace" fontSize="11">
-            PATCH
-          </text>
-          <text x="104" y="186" fill="#f2f1ee" fontFamily="JetBrains Mono, monospace" fontSize="11">
-            /api/todo/&#123;id&#125; (JSON Patch)
-          </text>
-
-          <rect x="28" y="214" width="364" height="34" rx="8" fill="#121214" stroke="#2a2a2e" strokeWidth="1" />
-          <text x="44" y="235" fill="#adaca9" fontFamily="JetBrains Mono, monospace" fontSize="10.5">
-            EF Core · SQL Server · Serilog · Swagger UI
-          </text>
-        </svg>
-      )}
-
       {project.visualType === "verone-showcase" && (
         <div className="relative h-full w-full overflow-hidden bg-[#0b0b0c] p-3 sm:p-4">
           {/* Desktop Browser Frame (back left, matching reference composition) */}

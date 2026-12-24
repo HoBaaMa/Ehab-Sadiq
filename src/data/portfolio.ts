@@ -140,27 +140,6 @@ export const projects: ProjectSummary[] = [
     order: 2,
   },
   {
-    slug: "todo-list-web-api",
-    title: "To-Do List Web API",
-    badge: "Foundational Backend API",
-    category: "backend-api",
-    roleLabel: "Solo Backend Developer",
-    summary:
-      "Foundational ASP.NET Core 8 REST API implementing repository-pattern CRUD, date-based filtering, JSON Patch partial updates, custom validation attributes, and Serilog logging.",
-    techStack: [
-      ".NET 8",
-      "ASP.NET Core",
-      "EF Core",
-      "SQL Server",
-      "JSON Patch",
-      "Serilog",
-      "Swagger",
-    ],
-    visualType: "todo-api-crud",
-    repoUrl: "https://github.com/HoBaaMa/To-Do-List-Web-API",
-    order: 3,
-  },
-  {
     slug: "verone",
     title: "Veroné",
     badge: "Bilingual E-Commerce & Admin",
@@ -181,7 +160,7 @@ export const projects: ProjectSummary[] = [
     repoUrl: "https://github.com/HoBaaMa/Verone",
     liveUrl: "https://verone-mauve.vercel.app",
     liveLabel: "Live Demo",
-    order: 4,
+    order: 3,
   },
   {
     slug: "eurofabrics",
@@ -201,7 +180,7 @@ export const projects: ProjectSummary[] = [
     visualType: "eurofabrics-preview",
     thumbnailSrc: euroFabricsThumb,
     thumbnailAlt: "EuroFabrics WordPress and WooCommerce storefront preview",
-    order: 5,
+    order: 4,
   },
 ];
 

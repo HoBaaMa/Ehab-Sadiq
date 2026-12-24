@@ -469,7 +469,7 @@ export const ClientFeedbackSection = () => {
           <div className="mb-8 flex flex-col gap-2.5 border-b border-border pb-6 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
             <div>
               <p data-text-reveal className="font-mono text-[12px] font-normal uppercase tracking-wider text-label">
-                04 · client feedback
+                06 · feedback
               </p>
               <h2
                 id="feedback-heading"

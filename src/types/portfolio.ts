@@ -39,7 +39,6 @@ export type ProjectCategory =
 export type ProjectVisualType =
   | "observex-architecture"
   | "blog-api-flow"
-  | "todo-api-crud"
   | "eurofabrics-preview"
   | "verone-showcase";
 
