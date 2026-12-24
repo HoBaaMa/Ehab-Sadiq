@@ -12,7 +12,7 @@
     content="Ehab Sadiq is a 2026 Computer Science graduate and .NET Backend & Full-Stack Developer in Egypt building ASP.NET Core REST APIs, Clean Architecture systems, and WordPress/WooCommerce solutions." />
   <meta name="author" content="Ehab Sadiq" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0F0B1C" />
+  <meta name="theme-color" content="#0b0b0c" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -59,12 +59,9 @@
   </script>
 
   <!-- Favicons -->
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicons/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png" />
+  <link rel="icon" type="image/png" href="/es-favicon.png" />
+  <link rel="apple-touch-icon" href="/es-favicon.png" />
   <link rel="manifest" href="/assets/images/favicons/site.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="/assets/images/favicons/favicon.ico" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -86,48 +83,19 @@
       ]
     }
   </script>
+  <script>
+    (function () {
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ehab-intro')) {
+          document.documentElement.dataset.intro = 'play';
+          sessionStorage.setItem('ehab-intro', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
-  <!-- Pre-entrance split-curtain intro -->
-  <div id="ld" class="ld" aria-hidden="true">
-    <div class="ld__bg ld__bg--l"></div>
-    <div class="ld__bg ld__bg--r"></div>
-    <div class="ld__scan"></div>
-    <div class="ld__ct">
-      <div class="ld__nm">
-        <span class="ld__f">Ehab</span>
-        <span class="ld__s">Sadiq</span>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var d = document.getElementById('ld');
-      if (!d) return;
-      try {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('ehab-intro')) {
-          d.remove();
-          return;
-        }
-        sessionStorage.setItem('ehab-intro', '1');
-      } catch (e) {
-        d.remove();
-        return;
-      }
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(function () {
-        d.classList.add('go');
-      });
-      setTimeout(function () {
-        document.body.style.overflow = '';
-      }, 1400);
-      setTimeout(function () {
-        d.remove();
-      }, 2050);
-    })();
-  </script>
-
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

@@ -5,14 +5,15 @@ import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { startLenis, stopLenis } from "@/lib/lenis";
 import { setBackgroundInert, trapTabFocus } from "@/lib/modalFocus";
-import { cn } from "@/lib/utils";
+import { LogoMark } from "@/components/layout/LogoMark";
 
 const navItems = [
-  { num: "01", id: "projects", label: "work" },
-  { num: "02", id: "about", label: "services" },
-  { num: "03", id: "background", label: "track record" },
-  { num: "04", id: "feedback", label: "feedback" },
-  { num: "05", id: "contact", label: "contact" },
+  { num: "01", id: "projects", label: "projects" },
+  { num: "02", id: "services", label: "services" },
+  { num: "03", id: "about", label: "about" },
+  { num: "04", id: "background", label: "experience" },
+  { num: "05", id: "feedback", label: "feedback" },
+  { num: "06", id: "contact", label: "contact" },
 ];
 
 type ThemeMode = "light" | "dark";
@@ -32,10 +33,35 @@ export const SiteHeader = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
+  const barRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const themeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Measure centered links & sides so the floating pill squeezes snugly on scroll (matching reference nav.tsx)
+  useEffect(() => {
+    const node = barRef.current;
+    if (!node) return;
+    const width = (selector: string) => node.querySelector<HTMLElement>(selector)?.offsetWidth ?? 0;
+    const fit = () => {
+      if (window.innerWidth < 768) {
+        node.style.setProperty("--squeeze", "0px");
+        return;
+      }
+      const links = width(".pill-nav__links");
+      const side = Math.max(width(".pill-nav__brand") + 12, width(".pill-nav__actions") + 8) + 28;
+      const squeeze = links ? Math.max(0, (node.offsetWidth - links - side * 2) / 2) : 0;
+      node.style.setProperty("--squeeze", `${squeeze}px`);
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(node);
+    node
+      .querySelectorAll(".pill-nav__links, .pill-nav__actions, .pill-nav__brand")
+      .forEach((child) => observer.observe(child));
+    fit();
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
@@ -115,7 +141,7 @@ export const SiteHeader = () => {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", next === "dark" ? "#0F0B1C" : "#EFEBF7");
+      metaTheme.setAttribute("content", next === "dark" ? "#0b0b0c" : "#f2f1ee");
     }
   };
 
@@ -166,154 +192,109 @@ export const SiteHeader = () => {
 
   return (
     <>
-      {/* Top 3px Scroll Progress Bar */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
-        <span
-          className="block h-full bg-accent transition-[width] duration-75"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-
       <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 h-[72px] transition-colors duration-200 ease-editorial",
-          isScrolled
-            ? "border-b border-border bg-[var(--nav-bg)] backdrop-blur-md"
-            : "border-b border-transparent bg-transparent",
-        )}
+        ref={barRef}
+        data-compact={isScrolled || mobileOpen ? "" : undefined}
+        className="pill-nav"
       >
-        <div className="container flex h-full items-center justify-between gap-4">
-          {/* Brand */}
-          <a
-            href="/"
-            aria-label="Ehab S. home"
-            onClick={(e) => {
-              e.preventDefault();
-              if (location.pathname !== "/") {
-                navigate("/");
-              } else {
-                window.scrollTo({
-                  top: 0,
-                  behavior: prefersReducedMotion ? "auto" : "smooth",
-                });
-              }
-            }}
-            className="logo min-h-[44px] font-display text-lg tracking-tight text-fg transition-colors hover:text-label"
+        {/* Floating morphing pill plate + all-side dual-color glowing progress border */}
+        <i
+          className="pill-nav__plate"
+          aria-hidden="true"
+          style={{ "--p": `${scrollProgress}%` } as React.CSSProperties}
+        >
+          <span className="pill-nav__glow-top" />
+          <span className="pill-nav__glow-bottom" />
+          <span className="pill-nav__progress-top" />
+          <span className="pill-nav__progress-bottom" />
+        </i>
+
+        {/* Brand */}
+        <a
+          href="/"
+          aria-label="Ehab S. home"
+          onClick={(e) => {
+            e.preventDefault();
+            if (location.pathname !== "/") {
+              navigate("/");
+            } else {
+              window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+              });
+            }
+          }}
+          className="pill-nav__brand logo min-h-[44px] font-display text-[17px] font-bold tracking-[-0.02em] text-fg transition-colors hover:text-label"
+        >
+          <LogoMark className="header-logo-mark h-[20px] w-auto shrink-0" />
+          <span className="whitespace-nowrap">{profile.shortName}</span>
+        </a>
+
+        {/* Centered Desktop Navigation */}
+        <nav aria-label="Primary navigation" className="pill-nav__links hidden md:flex">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleNavClick(item.id)}
+              className="pill-nav__link font-display text-[14px] font-medium text-muted hover:text-fg"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        {/* Desktop Right Actions */}
+        <div className="pill-nav__actions hidden items-center gap-1.5 md:flex">
+          <button
+            ref={themeButtonRef}
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="pill-nav__icon"
           >
-            <svg width="50" height="24" viewBox="0 0 66 32" fill="none" aria-hidden="true">
-              <g fill="var(--logo-main)">
-                {/* E */}
-                <rect x="3.5" y="1.5" width="5" height="5" rx="1" />
-                <rect x="9.5" y="1.5" width="5" height="5" rx="1" />
-                <rect x="15.5" y="1.5" width="5" height="5" rx="1" />
-                <rect x="3.5" y="7.5" width="5" height="5" rx="1" />
-                <rect x="3.5" y="13.5" width="5" height="5" rx="1" />
-                <rect x="9.5" y="13.5" width="5" height="5" rx="1" />
-                <rect x="3.5" y="19.5" width="5" height="5" rx="1" />
-                <rect x="3.5" y="25.5" width="5" height="5" rx="1" />
-                <rect x="9.5" y="25.5" width="5" height="5" rx="1" />
-                <rect x="15.5" y="25.5" width="5" height="5" rx="1" />
-                {/* S */}
-                <rect x="33.5" y="1.5" width="5" height="5" rx="1" />
-                <rect x="39.5" y="1.5" width="5" height="5" rx="1" />
-                <rect x="45.5" y="1.5" width="5" height="5" rx="1" />
-                <rect x="27.5" y="7.5" width="5" height="5" rx="1" />
-                <rect x="33.5" y="13.5" width="5" height="5" rx="1" />
-                <rect x="39.5" y="13.5" width="5" height="5" rx="1" />
-                <rect x="45.5" y="19.5" width="5" height="5" rx="1" />
-                <rect x="27.5" y="25.5" width="5" height="5" rx="1" />
-                <rect x="33.5" y="25.5" width="5" height="5" rx="1" />
-                <rect x="39.5" y="25.5" width="5" height="5" rx="1" />
-              </g>
-              {/* cursor */}
-              <rect
-                className="logo-cursor"
-                x="57.5"
-                y="25.5"
-                width="5"
-                height="5"
-                rx="1"
-                fill="var(--logo-accent)"
-              />
-            </svg>
-            <span>{profile.shortName}</span>
+            {theme === "dark" ? (
+              <Sun className="h-[17px] w-[17px]" aria-hidden="true" />
+            ) : (
+              <Moon className="h-[17px] w-[17px]" aria-hidden="true" />
+            )}
+          </button>
+
+          <a
+            href={profile.resumeUrl}
+            download
+            className="pill-nav__cta"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>CV</span>
           </a>
+        </div>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
-                className="group flex min-h-[44px] items-center gap-1.5 font-mono text-[13px] text-muted transition-colors duration-150 hover:text-fg"
-              >
-                <span className="text-[11px] text-label">{item.num} ·</span>
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </nav>
+        {/* Mobile Controls */}
+        <div className="pill-nav__actions flex items-center gap-1.5 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="pill-nav__icon"
+          >
+            {theme === "dark" ? (
+              <Sun className="h-[17px] w-[17px]" aria-hidden="true" />
+            ) : (
+              <Moon className="h-[17px] w-[17px]" aria-hidden="true" />
+            )}
+          </button>
 
-          {/* Desktop Right Actions */}
-          <div className="hidden items-center gap-2.5 md:flex">
-            <span className="hidden min-h-[44px] items-center gap-2 rounded-chip border border-border bg-surface px-3.5 font-mono text-[13px] font-normal text-muted lg:inline-flex">
-              <span
-                className="h-2 w-2 rounded-full bg-highlight"
-                aria-hidden="true"
-              />
-              open to work
-            </span>
-
-            <button
-              ref={themeButtonRef}
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-chip border border-border bg-surface text-fg transition-all duration-200 hover:border-accent hover:text-accent"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-
-            <a
-              href={profile.resumeUrl}
-              download
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-chip border border-border bg-surface px-4 font-mono text-[13px] font-medium text-fg transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-accent-ink"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>cv</span>
-            </a>
-          </div>
-
-          {/* Mobile Controls */}
-          <div className="flex items-center gap-2 md:hidden">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-chip border border-border bg-surface text-fg transition-colors hover:border-accent hover:text-accent"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-
-            <button
-              ref={menuButtonRef}
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={mobileOpen}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-chip border border-border bg-surface text-fg transition-colors hover:border-accent hover:text-accent"
-            >
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+            className="pill-nav__icon"
+          >
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
       </header>
 

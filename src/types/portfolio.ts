@@ -33,13 +33,14 @@ export interface PersonalProfile {
 export type ProjectCategory =
   | "team-graduation"
   | "backend-api"
-  | "freelance-web";
+  | "freelance-web"
+  | "fullstack-web";
 
 export type ProjectVisualType =
   | "observex-architecture"
   | "blog-api-flow"
-  | "todo-api-crud"
-  | "eurofabrics-preview";
+  | "eurofabrics-preview"
+  | "verone-showcase";
 
 export interface ProjectSummary {
   slug: string;

@@ -12,7 +12,7 @@ export const TechBrandIcon = ({ id, className = "h-6 w-6", ...props }: TechIconP
           <path
             d="M16 2.5 28 9.4v13.2L16 29.5 4 22.6V9.4L16 2.5Z"
             fill="#68217A"
-            stroke="#A78BFF"
+            stroke="#A5B4FF"
             strokeWidth="1.2"
           />
           <text
@@ -52,38 +52,38 @@ export const TechBrandIcon = ({ id, className = "h-6 w-6", ...props }: TechIconP
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
           <path
             d="M11 7C8.5 7 8 8.5 8 10.5v3c0 1.4-1 2.5-2.5 2.5 1.5 0 2.5 1.1 2.5 2.5v3c0 2 .5 3.5 3 3.5M21 7c2.5 0 3 1.5 3 3.5v3c0 1.4 1 2.5 2.5 2.5-1.5 0-2.5 1.1-2.5 2.5v3c0 2-.5 3.5-3 3.5"
-            stroke="#A78BFF"
+            stroke="#A5B4FF"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="16" cy="16" r="2.2" fill="#FFD84D" />
+          <circle cx="16" cy="16" r="2.2" fill="#C4B5FF" />
         </svg>
       );
 
     case "ef-core":
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
-          <ellipse cx="16" cy="8.5" rx="9.5" ry="3.5" stroke="#A78BFF" strokeWidth="1.8" />
+          <ellipse cx="16" cy="8.5" rx="9.5" ry="3.5" stroke="#A5B4FF" strokeWidth="1.8" />
           <path
             d="M6.5 8.5v7c0 1.9 4.25 3.5 9.5 3.5s9.5-1.6 9.5-3.5v-7M6.5 15.5v7c0 1.9 4.25 3.5 9.5 3.5s9.5-1.6 9.5-3.5v-7"
             stroke="#7048FF"
             strokeWidth="1.8"
           />
-          <circle cx="23.5" cy="22.5" r="4" fill="#FFD84D" />
+          <circle cx="23.5" cy="22.5" r="4" fill="#C4B5FF" />
         </svg>
       );
 
     case "sql-server":
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
-          <ellipse cx="16" cy="8" rx="9" ry="3.5" fill="#7048FF" fillOpacity="0.25" stroke="#A78BFF" strokeWidth="1.8" />
+          <ellipse cx="16" cy="8" rx="9" ry="3.5" fill="#7048FF" fillOpacity="0.25" stroke="#A5B4FF" strokeWidth="1.8" />
           <path
             d="M7 8v15.5C7 25.4 11 27 16 27s9-1.6 9-3.5V8"
-            stroke="#A78BFF"
+            stroke="#A5B4FF"
             strokeWidth="1.8"
           />
-          <path d="M7 15.5c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" stroke="#A78BFF" strokeWidth="1.8" />
+          <path d="M7 15.5c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" stroke="#A5B4FF" strokeWidth="1.8" />
         </svg>
       );
 
@@ -91,8 +91,8 @@ export const TechBrandIcon = ({ id, className = "h-6 w-6", ...props }: TechIconP
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
           <circle cx="16" cy="16" r="12" stroke="#7048FF" strokeWidth="1.6" />
-          <circle cx="16" cy="16" r="8" stroke="#A78BFF" strokeWidth="1.6" />
-          <circle cx="16" cy="16" r="3.5" fill="#FFD84D" />
+          <circle cx="16" cy="16" r="8" stroke="#A5B4FF" strokeWidth="1.6" />
+          <circle cx="16" cy="16" r="3.5" fill="#C4B5FF" />
         </svg>
       );
 
@@ -100,9 +100,9 @@ export const TechBrandIcon = ({ id, className = "h-6 w-6", ...props }: TechIconP
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
           <circle cx="16" cy="17.5" r="10.5" stroke="#7048FF" strokeWidth="1.6" />
-          <circle cx="16" cy="18.5" r="7" stroke="#A78BFF" strokeWidth="1.6" />
-          <circle cx="16" cy="19.5" r="3.2" fill="#FFD84D" />
-          <path d="M16 4v3" stroke="#A78BFF" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="16" cy="18.5" r="7" stroke="#A5B4FF" strokeWidth="1.6" />
+          <circle cx="16" cy="19.5" r="3.2" fill="#C4B5FF" />
+          <path d="M16 4v3" stroke="#A5B4FF" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       );
 
@@ -222,17 +222,17 @@ export const TechBrandIcon = ({ id, className = "h-6 w-6", ...props }: TechIconP
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
           <path d="M22.5 4.5 27.5 7v18l-5 2.5L9.5 14l-4 3-2.5-1.2v-5.6L5.5 9l4 3 13-7.5Z" fill="#7048FF" />
-          <path d="M22.5 4.5v23l5-2.5V7l-5-2.5Z" fill="#A78BFF" />
+          <path d="M22.5 4.5v23l5-2.5V7l-5-2.5Z" fill="#A5B4FF" />
         </svg>
       );
 
     case "signalr":
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
-          <circle cx="16" cy="16" r="3" fill="#FFD84D" />
+          <circle cx="16" cy="16" r="3" fill="#C4B5FF" />
           <path
             d="M11 11a7 7 0 0 0 0 10M21 11a7 7 0 0 1 0 10M7.5 7.5a12 12 0 0 0 0 17M24.5 7.5a12 12 0 0 1 0 17"
-            stroke="#A78BFF"
+            stroke="#A5B4FF"
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -244,7 +244,7 @@ export const TechBrandIcon = ({ id, className = "h-6 w-6", ...props }: TechIconP
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
           <path
             d="M16 4v8M16 20v8M5.6 10l6.9 4M19.5 18l6.9 4M26.4 10l-6.9 4M12.5 18l-6.9 4"
-            stroke="#FFD84D"
+            stroke="#C4B5FF"
             strokeWidth="2.2"
             strokeLinecap="round"
           />
@@ -256,8 +256,8 @@ export const TechBrandIcon = ({ id, className = "h-6 w-6", ...props }: TechIconP
     default:
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
-          <rect x="4" y="9" width="8" height="14" rx="2.5" stroke="#A78BFF" strokeWidth="1.8" />
-          <rect x="20" y="9" width="8" height="14" rx="2.5" stroke="#FFD84D" strokeWidth="1.8" />
+          <rect x="4" y="9" width="8" height="14" rx="2.5" stroke="#A5B4FF" strokeWidth="1.8" />
+          <rect x="20" y="9" width="8" height="14" rx="2.5" stroke="#C4B5FF" strokeWidth="1.8" />
           <path
             d="M13 13.5h5.5m0 0-2-2m2 2-2 2M19 18.5h-5.5m0 0 2-2m-2 2 2 2"
             stroke="#7048FF"

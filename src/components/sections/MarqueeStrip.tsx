@@ -115,8 +115,8 @@ export const MarqueeStrip = ({ variant = "primary" }: MarqueeStripProps) => {
               "font-display text-[clamp(1.15rem,2.4vw,1.85rem)] font-bold tracking-tight",
               isPrimary
                 ? idx % 2 === 0
-                  ? "text-[#17102B]"
-                  : "text-transparent [-webkit-text-stroke:1.2px_#17102B]"
+                  ? "text-accent-ink"
+                  : "text-transparent [-webkit-text-stroke:1.2px_#FFFFFF]"
                 : idx % 2 === 0
                   ? "text-fg"
                   : "text-transparent [-webkit-text-stroke:1.2px_var(--text)]",
@@ -128,7 +128,7 @@ export const MarqueeStrip = ({ variant = "primary" }: MarqueeStripProps) => {
             aria-hidden="true"
             className={cn(
               "ml-6 font-mono text-base",
-              isPrimary ? "text-[#17102B]/60" : "text-accent",
+              isPrimary ? "text-accent-ink/70" : "text-accent",
             )}
           >
             {isPrimary ? "→" : "✳"}
@@ -145,7 +145,7 @@ export const MarqueeStrip = ({ variant = "primary" }: MarqueeStripProps) => {
       className={cn(
         "relative z-20 overflow-x-clip py-3.5",
         isPrimary
-          ? "my-4 -rotate-[1.2deg] scale-[1.02] border-y border-[#17102B]/20 bg-highlight shadow-[0_12px_34px_-18px_rgba(0,0,0,0.45)]"
+          ? "my-4 -rotate-[1.2deg] scale-[1.02] border-y border-white/15 bg-accent shadow-[0_12px_34px_-18px_rgba(0,0,0,0.45)]"
           : "border-t border-border bg-surface",
       )}
     >

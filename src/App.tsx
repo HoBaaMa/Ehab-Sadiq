@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { registerLenis } from "./lib/lenis";
+import { IntroEntrance } from "./components/layout/IntroEntrance";
 import Index from "./pages/Index";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,6 +41,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
+      <IntroEntrance />
       <Suspense
         fallback={
           <div className="flex min-h-screen items-center justify-center bg-bg font-mono text-xs text-muted">

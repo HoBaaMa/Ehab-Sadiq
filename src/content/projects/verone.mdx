@@ -1,0 +1,52 @@
+## Project Overview
+
+**Veroné** is a bilingual (English & Arabic) skincare e-commerce storefront and code-split admin dashboard built with **React 19**, **TypeScript 5.7**, **Vite 8**, **Tailwind CSS 4**, and **Zustand 5.1**.
+
+The application pairs an editorial shopping experience with persistent cart/wishlist state, multi-facet product discovery, a checkout flow with coupon support, and an administrative dashboard separated behind route-level code splitting.
+
+---
+
+## Problem Statement
+
+Modern e-commerce prototypes often couple UI components directly to hardcoded JSON or mock APIs, making later integration with a real backend (such as ASP.NET Core) expensive to refactor. In addition, bilingual storefronts require mirrored English and Arabic routing without duplicating business logic.
+
+---
+
+## Solution
+
+Architected a feature-oriented frontend organized around explicit **service contracts** (`src/services/contracts.ts`) and swappable implementations (`src/services/index.ts`), paired with Zustand stores for client state and mirrored `/` (English) and `/ar` (Arabic) route trees.
+
+---
+
+## Key Features
+
+### Storefront
+- **Product Discovery & Filtering:** Browse products, categories, collections, and brand landing pages, with filtering by category, brand, price, and skin concern.
+- **Persistent Cart & Wishlist:** Add, update, remove, and restore cart items and saved products across browser refreshes via Zustand persistence.
+- **Checkout & Coupons:** Enter delivery details, apply promotional codes, review totals, and generate order confirmations (`/checkout/confirmation/:orderNumber`).
+- **Product Reviews:** Submit customer reviews and display moderated ratings and summaries.
+- **Bilingual Routing:** Full English routes at `/` and mirrored Arabic routes under `/ar`.
+
+### Admin Dashboard (Code-Split)
+- **Catalog & Brand Management:** Create, edit, delete, bulk-update, and reset products and brands.
+- **Orders, Customers & Coupons:** Inspect orders/customers and manage promotional codes.
+- **Merchandising & Moderation:** Edit homepage hero slides, concern tiles, ticker messages, and approve or reject submitted reviews.
+- **Lazy Route Loading:** Admin bundles load only when visiting `/admin` or `/ar/admin` routes.
+
+---
+
+## Architecture & Tech Stack
+
+- **Framework & Language:** React 19, TypeScript 5.7, Vite 8
+- **Routing & State:** React Router 8.5, Zustand 5.1
+- **Styling:** Tailwind CSS 4 (`@tailwindcss/vite`), responsive layouts across mobile, tablet, and desktop
+- **Service Layer:** Decoupled interfaces in `src/services/contracts.ts` so mock browser-storage services can be swapped for an HTTP/ASP.NET Core API layer in `src/services/http/` without rewriting UI components
+
+> **Demo Scope Note:** The current deployment uses local mock services and browser storage for authentication, catalog writes, and order placement as a frontend architecture demonstration.
+
+---
+
+## Links
+
+- **GitHub Repository:** [github.com/HoBaaMa/Verone](https://github.com/HoBaaMa/Verone)
+- **Live Demo:** [verone-mauve.vercel.app](https://verone-mauve.vercel.app)

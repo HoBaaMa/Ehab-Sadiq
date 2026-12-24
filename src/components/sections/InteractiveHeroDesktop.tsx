@@ -204,18 +204,18 @@ export const InteractiveHeroDesktop = () => {
             zIndex: zOrder.photos,
             transform: `translate(${offsets.photos.x}px, ${offsets.photos.y}px)`,
           }}
-          className="pointer-events-auto absolute left-[6%] top-[6%] m-0 w-[235px] overflow-hidden rounded-card border border-[#2C2346] bg-[#181228]"
+          className="pointer-events-auto absolute left-[6%] top-[6%] m-0 w-[235px] overflow-hidden rounded-card border border-[#25305A] bg-[#121A36]"
         >
           <div
             data-titlebar
             tabIndex={0}
             aria-label="Portrait window. Drag or use arrow keys to move."
-            className="grid cursor-grab grid-cols-[1fr_auto_1fr] items-center border-b border-[#2C2346] bg-[#211A36] px-3 py-2 font-mono text-[11px] text-[#F1EEFA] active:cursor-grabbing"
+            className="grid cursor-grab grid-cols-[1fr_auto_1fr] items-center border-b border-[#25305A] bg-[#1A2347] px-3 py-2 font-mono text-[11px] text-[#EEF1FF] active:cursor-grabbing"
           >
             <span className="flex gap-1.5" aria-hidden="true">
               <i className="h-2.5 w-2.5 rounded-full bg-[#7048FF]" />
-              <i className="h-2.5 w-2.5 rounded-full bg-[#A69DC4]" />
-              <i className="h-2.5 w-2.5 rounded-full bg-[#FFD84D]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[#9EA8CF]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[#C4B5FF]" />
             </span>
             <span>portrait.png</span>
             <span />
@@ -224,9 +224,9 @@ export const InteractiveHeroDesktop = () => {
             src={portraitImg}
             alt="Ehab Sadiq"
             draggable={false}
-            className="block h-[230px] w-full bg-[#0F0B1C] object-cover object-top"
+            className="block h-[230px] w-full bg-[#0A0F24] object-cover object-top"
           />
-          <figcaption className="border-t border-[#2C2346] bg-[#181228] px-3 py-2 text-center font-mono text-[11px] text-[#A69DC4]">
+          <figcaption className="border-t border-[#25305A] bg-[#121A36] px-3 py-2 text-center font-mono text-[11px] text-[#9EA8CF]">
             Egypt · B.Sc. CS &apos;26
           </figcaption>
         </figure>
@@ -239,65 +239,65 @@ export const InteractiveHeroDesktop = () => {
             zIndex: zOrder.editor,
             transform: `translate(${offsets.editor.x}px, ${offsets.editor.y}px)`,
           }}
-          className="pointer-events-auto absolute left-[32%] top-[25%] w-[385px] overflow-hidden rounded-card border border-[#2C2346] bg-[#0F0B1C]"
+          className="pointer-events-auto absolute left-[32%] top-[25%] w-[385px] overflow-hidden rounded-card border border-[#25305A] bg-[#0A0F24]"
         >
           <div
             data-titlebar
             tabIndex={0}
             aria-label="Code editor window. Drag or use arrow keys to move."
-            className="grid cursor-grab grid-cols-[1fr_auto_1fr] items-center border-b border-[#2C2346] bg-[#181228] px-3 py-2 font-mono text-[11px] text-[#F1EEFA] active:cursor-grabbing"
+            className="grid cursor-grab grid-cols-[1fr_auto_1fr] items-center border-b border-[#25305A] bg-[#121A36] px-3 py-2 font-mono text-[11px] text-[#EEF1FF] active:cursor-grabbing"
           >
             <span className="flex gap-1.5" aria-hidden="true">
               <i className="h-2.5 w-2.5 rounded-full bg-[#7048FF]" />
-              <i className="h-2.5 w-2.5 rounded-full bg-[#A69DC4]" />
-              <i className="h-2.5 w-2.5 rounded-full bg-[#FFD84D]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[#9EA8CF]" />
+              <i className="h-2.5 w-2.5 rounded-full bg-[#C4B5FF]" />
             </span>
             <span>Profile.cs</span>
             <span />
           </div>
 
-          <div className="border-b border-[#1F1833] bg-[#140F24] px-3 py-1.5 font-mono text-[11px] text-[#A69DC4]">
-            <span className="text-[#A78BFF]">C#</span> · Profile.cs
+          <div className="border-b border-[#1A2347] bg-[#0F1630] px-3 py-1.5 font-mono text-[11px] text-[#9EA8CF]">
+            <span className="text-[#A5B4FF]">C#</span> · Profile.cs
           </div>
 
-          <pre className="m-0 overflow-x-auto px-3.5 py-3 font-mono text-[13px] font-normal leading-[1.8] text-[#F1EEFA]">
+          <pre className="m-0 overflow-x-auto px-3.5 py-3 font-mono text-[13px] font-normal leading-[1.8] text-[#EEF1FF]">
             <code>
               <span className="block">
-                <span className="mr-3 inline-block w-3 text-right text-[#5E5578]">1</span>
-                <span className="text-[#A69DC4]">{"// .NET Backend & Full-Stack"}</span>
+                <span className="mr-3 inline-block w-3 text-right text-[#4E5A80]">1</span>
+                <span className="text-[#9EA8CF]">{"// .NET Backend & Full-Stack"}</span>
               </span>
               <span className="block">
-                <span className="mr-3 inline-block w-3 text-right text-[#5E5578]">2</span>
-                <span className="text-[#A78BFF]">public sealed record</span> Developer(
+                <span className="mr-3 inline-block w-3 text-right text-[#4E5A80]">2</span>
+                <span className="text-[#A5B4FF]">public sealed record</span> Developer(
               </span>
               <span className="block">
-                <span className="mr-3 inline-block w-3 text-right text-[#5E5578]">3</span>
-                {"  "}Name: <span className="text-[#FFD84D]">&quot;Ehab Sadiq&quot;</span>,
+                <span className="mr-3 inline-block w-3 text-right text-[#4E5A80]">3</span>
+                {"  "}Name: <span className="text-[#C4B5FF]">&quot;Ehab Sadiq&quot;</span>,
               </span>
               <span className="block">
-                <span className="mr-3 inline-block w-3 text-right text-[#5E5578]">4</span>
-                {"  "}Stack: [<span className="text-[#FFD84D]">&quot;.NET 9&quot;</span>,{" "}
-                <span className="text-[#FFD84D]">&quot;EF Core&quot;</span>,{" "}
-                <span className="text-[#FFD84D]">&quot;React&quot;</span>],
+                <span className="mr-3 inline-block w-3 text-right text-[#4E5A80]">4</span>
+                {"  "}Stack: [<span className="text-[#C4B5FF]">&quot;.NET 9&quot;</span>,{" "}
+                <span className="text-[#C4B5FF]">&quot;EF Core&quot;</span>,{" "}
+                <span className="text-[#C4B5FF]">&quot;React&quot;</span>],
               </span>
               <span className="block">
-                <span className="mr-3 inline-block w-3 text-right text-[#5E5578]">5</span>
-                {"  "}Focus: <span className="text-[#FFD84D]">&quot;Clean Architecture&quot;</span>,
+                <span className="mr-3 inline-block w-3 text-right text-[#4E5A80]">5</span>
+                {"  "}Focus: <span className="text-[#C4B5FF]">&quot;Clean Architecture&quot;</span>,
               </span>
               <span className="block">
-                <span className="mr-3 inline-block w-3 text-right text-[#5E5578]">6</span>
-                {"  "}OpenToWork: <span className="text-[#A78BFF]">true</span>
+                <span className="mr-3 inline-block w-3 text-right text-[#4E5A80]">6</span>
+                {"  "}OpenToWork: <span className="text-[#A5B4FF]">true</span>
               </span>
               <span className="block">
-                <span className="mr-3 inline-block w-3 text-right text-[#5E5578]">7</span>
+                <span className="mr-3 inline-block w-3 text-right text-[#4E5A80]">7</span>
                 );
               </span>
             </code>
           </pre>
 
-          <div className="flex items-center justify-between border-t border-[#1F1833] bg-[#181228] px-3 py-1.5 font-mono text-[11px] text-[#A69DC4]">
+          <div className="flex items-center justify-between border-t border-[#1A2347] bg-[#121A36] px-3 py-1.5 font-mono text-[11px] text-[#9EA8CF]">
             <span>main · CleanArchitecture</span>
-            <span className="text-[#FFD84D]">net9.0</span>
+            <span className="text-[#C4B5FF]">net9.0</span>
           </div>
         </section>
       </div>
