@@ -466,10 +466,10 @@ export const ClientFeedbackSection = () => {
 
         <div className="container relative z-10">
           {/* Section Header */}
-          <div className="mb-8 flex flex-col gap-2.5 border-b border-border pb-6 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
+          <div className="mb-8 flex flex-col gap-2.5 border-b border-border pb-6 text-left sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p data-text-reveal className="font-mono text-[12px] font-normal uppercase tracking-wider text-label">
-                06 · feedback
+                05 · feedback
               </p>
               <h2
                 id="feedback-heading"
@@ -479,7 +479,7 @@ export const ClientFeedbackSection = () => {
                 Kind words from clients.
               </h2>
             </div>
-            <p data-text-reveal className="mx-auto max-w-[44ch] text-[14px] font-medium leading-[1.5] text-muted sm:mx-0">
+            <p data-text-reveal className="max-w-[44ch] text-[14px] font-medium leading-[1.5] text-muted">
               Verified freelance feedback presented alongside its original Upwork review record.
             </p>
           </div>

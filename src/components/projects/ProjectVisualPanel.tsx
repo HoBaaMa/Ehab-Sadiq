@@ -1,8 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import veroneDesktop from "@/assets/verone-desktop.webp";
-import veroneMobile from "@/assets/verone-mobile.webp";
 import type { ProjectSummary } from "@/types/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -269,13 +267,18 @@ export const ProjectVisualPanel = ({ project }: ProjectVisualPanelProps) => {
             </div>
 
             <div className="relative min-h-0 flex-1 overflow-hidden bg-white">
-              <img
-                src={veroneDesktop}
-                alt="Veroné desktop storefront full-page preview"
-                loading="lazy"
-                decoding="async"
-                className="verone-autoscroll-desktop block h-auto w-full will-change-transform group-hover/panel:[animation-play-state:paused]"
-              />
+              <picture className="block w-full">
+                <source srcSet="/projects/verone-desktop.avif" type="image/avif" />
+                <img
+                  src="/projects/verone-desktop.webp"
+                  alt="Verone store homepage on desktop"
+                  width={2508}
+                  height={8000}
+                  loading="lazy"
+                  decoding="async"
+                  className="verone-autoscroll-desktop block h-auto w-full will-change-transform group-hover/panel:[animation-play-state:paused]"
+                />
+              </picture>
             </div>
           </div>
 
@@ -283,13 +286,18 @@ export const ProjectVisualPanel = ({ project }: ProjectVisualPanelProps) => {
           <div className="absolute bottom-2 right-2.5 z-20 flex aspect-[9/19] w-[27%] max-w-[120px] flex-col overflow-hidden rounded-[16px] border-[3px] border-[#2a2a2e] bg-[#0b0b0c] p-[3px] shadow-[0_18px_42px_rgba(0,0,0,0.75)] sm:bottom-3 sm:right-4">
             <div className="mx-auto mb-1 mt-0.5 h-1 w-7 shrink-0 rounded-full bg-[#2a2a2e]" aria-hidden="true" />
             <div className="relative min-h-0 flex-1 overflow-hidden rounded-[11px] bg-white">
-              <img
-                src={veroneMobile}
-                alt="Veroné mobile storefront full-page preview"
-                loading="lazy"
-                decoding="async"
-                className="verone-autoscroll-mobile block h-auto w-full will-change-transform group-hover/panel:[animation-play-state:paused]"
-              />
+              <picture className="block w-full">
+                <source srcSet="/projects/verone-mobile.avif" type="image/avif" />
+                <img
+                  src="/projects/verone-mobile.webp"
+                  alt="Verone store homepage on mobile"
+                  width={645}
+                  height={8000}
+                  loading="lazy"
+                  decoding="async"
+                  className="verone-autoscroll-mobile block h-auto w-full will-change-transform group-hover/panel:[animation-play-state:paused]"
+                />
+              </picture>
             </div>
           </div>
         </div>

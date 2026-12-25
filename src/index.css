@@ -422,6 +422,11 @@ html[data-intro="play"] {
   overflow: hidden;
 }
 
+/* Keep the header logo slot measured but invisible until the flying intro mark lands */
+html[data-intro] .header-logo-mark {
+  visibility: hidden;
+}
+
 .intro-es__half {
   position: absolute;
   inset: 0;
@@ -911,6 +916,27 @@ html[data-intro="open"] .intro-es__half:nth-child(2) {
   stroke: var(--accent);
 }
 
+/* Footer hollow SVG wordmark: fills both EHAB and SADIQ with violet on hover or click */
+.footer-wordmark-group {
+  cursor: pointer;
+}
+
+.footer-wordmark-group path {
+  fill: transparent;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  transition:
+    fill 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-wordmark-group:hover path,
+.footer-wordmark-group[data-filled] path {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
 .poster-hero__word {
   display: block;
   white-space: nowrap;
@@ -1291,7 +1317,7 @@ html[data-intro="open"] .intro-es__half:nth-child(2) {
 
 .pill-nav__link {
   position: relative;
-  padding: 10px 13px;
+  padding: 10px 10px;
   white-space: nowrap;
   transition: color 0.25s ease;
 }
@@ -1299,7 +1325,7 @@ html[data-intro="open"] .intro-es__half:nth-child(2) {
 .pill-nav__link::after {
   content: "";
   position: absolute;
-  inset: auto 13px 7px;
+  inset: auto 10px 7px;
   height: 1.5px;
   background: var(--accent);
   transform: scaleX(0);
@@ -1994,7 +2020,26 @@ html[data-intro="open"] .intro-es__half:nth-child(2) {
   .svc-demo__signal,
   .svc-demo--grid i,
   .svc-demo--cards i,
-  .svc-demo__frame {
+  .svc-demo__frame,
+  .toolkit-row {
     animation: none !important;
+  }
+}
+
+/* ============================================================
+   Interactive Toolkit Card
+   ============================================================ */
+.toolkit-row {
+  animation: toolkit-swap 0.42s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--toolkit-i, 0) * 35ms) backwards;
+}
+
+@keyframes toolkit-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

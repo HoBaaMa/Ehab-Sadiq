@@ -13,7 +13,8 @@ const navItems = [
   { num: "03", id: "about", label: "about" },
   { num: "04", id: "background", label: "experience" },
   { num: "05", id: "feedback", label: "feedback" },
-  { num: "06", id: "contact", label: "contact" },
+  { num: "06", id: "certificates", label: "certificates" },
+  { num: "07", id: "contact", label: "contact" },
 ];
 
 type ThemeMode = "light" | "dark";

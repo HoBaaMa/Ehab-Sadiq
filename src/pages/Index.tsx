@@ -52,8 +52,8 @@ const Index = () => {
         <ServicesSection />
         <AboutServicesSkillsSection />
         <CredentialsSection />
-        <CertificatesSection />
         <ClientFeedbackSection />
+        <CertificatesSection />
         <MarqueeStrip variant="alt" />
       </main>
 

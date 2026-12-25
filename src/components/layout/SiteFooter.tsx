@@ -1,5 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
+import {
+  EHAB_VIEWBOX,
+  SADIQ_VIEWBOX,
+  WORDMARK_EHAB,
+  WORDMARK_SADIQ,
+} from "@/components/layout/LogoMark";
 import { profile } from "@/data/portfolio";
 
 const UpworkIcon = () => (
@@ -16,6 +22,7 @@ const FreelancerIcon = () => (
 
 export const SiteFooter = () => {
   const magnetRef = useRef<HTMLAnchorElement>(null);
+  const [wordmarkFilled, setWordmarkFilled] = useState(false);
   const contactLinks = profile.socialLinks.filter((l) => l.showInContact && l.platform !== "email");
 
   // Magnetic pointer pull on the email bar (desktop fine pointer only)
@@ -133,11 +140,30 @@ export const SiteFooter = () => {
           </a>
         </div>
 
-        {/* Giant Outlined Footer Wordmark */}
-        <div className="mt-16 overflow-hidden border-t border-border-soft pt-10" aria-hidden="true">
-          <p className="select-none font-display text-[clamp(2.8rem,12vw,9.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1.5px_var(--muted)] transition-all duration-500 ease-editorial hover:text-accent hover:[-webkit-text-stroke-color:var(--accent)]">
-            Ehab Sadiq
-          </p>
+        {/* Giant Centered Custom SVG Wordmark (hollow outline, fills violet on hover or click) */}
+        <div className="mt-16 flex justify-center overflow-hidden border-t border-border-soft pt-12 pb-2">
+          <button
+            type="button"
+            onClick={() => setWordmarkFilled((prev) => !prev)}
+            data-filled={wordmarkFilled ? "" : undefined}
+            aria-label="Toggle Ehab Sadiq wordmark fill"
+            className="footer-wordmark-group flex flex-wrap items-start justify-center gap-x-5 gap-y-3 sm:gap-x-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+          >
+            <svg
+              viewBox={EHAB_VIEWBOX}
+              className="h-[clamp(2.4rem,9vw,7.5rem)] w-auto overflow-visible"
+              aria-hidden="true"
+            >
+              <path d={WORDMARK_EHAB} fillRule="evenodd" />
+            </svg>
+            <svg
+              viewBox={SADIQ_VIEWBOX}
+              className="h-[clamp(2.65rem,9.9vw,8.28rem)] w-auto overflow-visible"
+              aria-hidden="true"
+            >
+              <path d={WORDMARK_SADIQ} fillRule="evenodd" />
+            </svg>
+          </button>
         </div>
 
         {/* Footer Meta Bar */}
@@ -150,7 +176,7 @@ export const SiteFooter = () => {
           <div>
             <p className="text-[11px] uppercase tracking-wider text-label">status</p>
             <p className="mt-1 flex items-center gap-2 text-fg">
-              <span className="h-2 w-2 rounded-full bg-highlight" aria-hidden="true" />
+              <span className="dot-live shrink-0" aria-hidden="true" />
               <span>{profile.availabilityLabel}</span>
             </p>
           </div>
